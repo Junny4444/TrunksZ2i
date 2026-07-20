@@ -1,0 +1,1054 @@
+
+
+;Burning Attack
+[Statedef 2000]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = -1000
+
+
+
+[State 0, Turn]
+type = Turn
+trigger1 = time <= 0 
+trigger1 = p2dist x <= -12
+persistent = 0
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = anim = stateno && animelemno(0) >= 2
+flag = noBG
+flag2 = noFG
+
+[State 3000, superpause]
+type = superpause
+trigger1 = anim = stateno && animelemtime(2) = 0
+time = 42
+p2defmul = 1
+unhittable = 1
+anim = -1
+sound = s2350,3
+darken = 0
+movetime = 42
+persistent = 0
+
+[State 0, Super FX]
+type = Explod
+trigger1 = anim = stateno && animelemtime(2) = 0
+anim = 2003
+id = 2003
+pos = 20,-78 
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+removetime = -2
+sprpriority = 8
+ownpal = 1
+bindtime = -1
+scale = 1,1
+persistent = 0
+
+
+ 
+[State 0, Hand Movement SND]
+type = PlaySnd
+trigger1 = anim = stateno && animelemtime(2) = 0
+value = S2000,0
+channel = 1
+
+
+[State 0, Hand Movement SND End]
+type = PlaySnd
+trigger1 = anim = stateno+1 && animelemtime(2) = 0
+value = S2000,1
+channel = 1
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = anim+1
+
+
+[State 0, Burning Attack]
+type = Helper
+triggerall = !Numhelper(stateno+5)
+trigger1 = anim = stateno+1 && animelem = 3
+stateno = stateno+5
+ID = stateno+5
+postype = P1
+pos = 0,0
+name = "Burning Attack"
+persistent = 0
+
+[State 0, Burning Attack Goes SND]
+type = PlaySnd
+trigger1 = anim = stateno+1 && animelem = 3
+value = S2000,2
+persistent = 0
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = stateno+1 && !animtime
+value = 0
+ctrl = 1 
+
+
+;Burning Attack Helper
+[Statedef 2005]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 12,0
+sprpriority = 5
+
+
+[State 0, Projectile]
+type = Projectile
+trigger1 = (P2BodyDist X = [-90,90]) && (P2BodyDist Y = [-90,90])
+ProjID = 93999999999
+projanim = 1
+projremovetime = 2
+offset = -400,0
+postype = p1
+attr = S,HP        ;change this to whatever your projectile is set
+ignorehitpause = 1
+guardflag = MA
+guard.dist = 1999
+projedgebound = 1600
+projstagebound = 1600
+
+
+
+[State 0, Setup]
+type = Null
+triggerall = !prevstateno
+trigger1 = 1 || var(1) := 4 ;Armor Hits
+trigger1 = 1 || var(2) := 0 ;Armor Var for counting
+ignorehitpause = 1
+persistent = 0
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+
+[State 0, BindToRoot]
+type = BindToRoot
+trigger1 = !prevstateno
+time = 1
+pos = 60,-70
+persistent = 0
+
+[State 0, Scale DMG]
+type = Null
+trigger1 = Movehit = 1
+trigger1 = 1 || root,cond(1,fvar(13) := fvar(13) + 1,0) ;Scales Damage 
+
+
+
+[State 1315, Hit]
+type=hitdef
+trigger1= !time
+priority=4,Hit
+attr = S,HP
+damage = ceil(cond(root,fvar(11) * 110 < 35, 35, (root,fvar(11)) * 110)), 3
+animtype = Hard
+hitflag = MAFD
+guardflag=MA
+pausetime= 2,12
+sparkno = S7030
+guard.sparkno = S7000
+sparkxy = -10,-20
+hitsound  = S999,0
+guardsound = s6,0
+ground.type=High
+ground.slidetime=18
+ground.hittime=18
+guard.hittime = 13
+ground.velocity=-5,-4
+down.velocity = -5,-6
+ground.cornerpush.veloff=0
+air.velocity=-5,-6
+getpower= 0,0
+givepower = 35,35
+envshake.time=10
+envshake.freq=70
+envshake.ampl=6
+fall = 1
+fall.recover = 0
+air.fall=1
+palfx.add = 255,50,0
+palfx.sinadd = -255,-50,0,20
+palfx.time = 55
+yaccel=.5
+p1sprpriority = 5
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,AA,AT
+time = 1
+ignorehitpause = 1
+
+[State 0, Hitby]
+type = Hitby
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+
+[State 0, Add to Armor Hits]
+type = Null
+trigger1 = prevstateno 
+trigger1 = 1 || var(2) := var(2)+1
+persistent = 0
+ignorehitpause = 1
+
+
+[State 0, Hitoverride]
+type = Hitoverride
+trigger1 = 1
+attr = SCA,AP
+stateno = stateno
+slot = 0
+time = 1
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = movecontact
+trigger2 = var(2) >= var(1)
+value = stateno+1
+ctrl = 0
+
+
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = frontedgedist <= -120
+
+
+;Burning Attack Explosion
+[Statedef 2006]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+sprpriority = 5
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !time
+value = S2511,0
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+
+
+
+;Finish Buster
+[Statedef 2010]
+type = U
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno+(statetype = A)
+velset = 0,0 
+poweradd = -2000
+
+[State 0, Reset Superpause On]
+type = Null
+trigger1 = 1 || var(14) := 0 ;Turn Superpause Off
+trigger1 = 1 || var(15) := 0 ;Superpause Time
+persistent = 0
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = anim = stateno+(statetype = A) && animelemno(0) >= 3
+flag = noBG
+flag2 = noFG
+
+[State 3000, superpause]
+type = superpause
+trigger1 = anim = stateno+(statetype = A) && animelemtime(3) = 0
+trigger1 = 1 || var(15) := time+60 ;Superpause time
+trigger1 = 1 || var(14) := 1 ;Turn Superpause On
+time = var(15)-time
+p2defmul = 1
+unhittable = 1
+anim = -1
+sound = s2350,0
+darken = 0
+movetime = var(15)-time
+persistent = 0
+
+[State 0, Super FX]
+type = Explod
+trigger1 = anim = stateno+(statetype = A) && animelemtime(3) = 0
+anim = 2441
+id = 2441
+pos = -5,-78 
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+removetime = -2
+sprpriority = 8
+ownpal = 1
+bindtime = -1
+scale = 1,1
+persistent = 0
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = anim = stateno+(statetype = A) && animelemtime(3) = 0
+value = S2000,10
+
+[state 0, Charge Smoke FX 1]
+type = explod
+trigger1 = anim = stateno && var(14)
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+persistent = 0
+supermovetime = var(15)
+ignorehitpause = 1
+scale = .8,.8
+
+[state 0, Charge Smoke FX 2]
+type = explod
+trigger1 = anim = stateno && var(14)
+anim = 1206
+id = 1206
+pos = 10,0
+postype = P1
+facing = -1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+persistent = 0
+supermovetime = var(15)
+ignorehitpause = 1
+scale = .8,.8
+
+
+[state 0, Throw Smoke FX]
+type = explod
+triggerall = statetype != A
+trigger1 = anim = stateno+2 && animelem = 2
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+persistent = 0
+ignorehitpause = 1
+scale = 1,1
+
+
+[State 0, Finish Buster]
+type = Helper
+triggerall = !Numhelper(stateno+5)
+trigger1 = anim = stateno+(statetype = A) && animelemtime(3) = 0
+stateno = stateno+5
+ID = stateno+5
+postype = P1
+pos = 0,0
+name = "Finish Buster"
+supermovetime = var(15)
+size.height = var(15)
+persistent = 0
+
+
+[State 0, Throw]
+type = ChangeAnim
+trigger1 = anim = stateno+(statetype = A) && time >= var(15) && var(14)
+value = stateno+2
+persistent = 0
+
+
+[State 0, Whoosh]
+type = PlaySnd
+trigger1 = anim = stateno+2 && animelem = 2
+value = S0,2
+
+
+
+[State 0, Energy Swoosh]
+type = PlaySnd
+trigger1 = anim = stateno+2 && animelem = 3
+value = S2000,11
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = stateno+2 && !animtime
+value = cond(statetype = A,50,0)
+ctrl = 1
+
+
+
+
+;Finish Buster Helper
+[Statedef 2015]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+sprpriority = 5
+
+
+[State 0, Afg=terimage]
+type = AfterImage
+trigger1 = !time
+time= -1
+timegap= 1
+framegap= 1
+length= 2
+palbright= 0,0,0
+paladd= 0,0,0
+palmul= .9,.9,.9
+palcontrast= 120,120,120
+palpostbright= 0,0,0
+trans= add1
+
+
+[State 0, Projectile]
+type = Projectile
+trigger1 = (P2BodyDist X = [-90,90]) && (P2BodyDist Y = [-90,90])
+ProjID = 93999999999
+projanim = 1
+projremovetime = 2
+offset = -400,0
+postype = p1
+attr = A,HP        ;change this to whatever your projectile is set
+ignorehitpause = 1
+guardflag = MA
+guard.dist = 1999
+projedgebound = 1600
+projstagebound = 1600
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = !prevstateno
+value = stateno
+persistent = 0
+
+
+
+
+[State 0, Setup]
+type = Null
+triggerall = !prevstateno
+trigger1 = 1 || var(0) := 0 ;Time
+trigger1 = 1 || var(1) := 4 ;Armor Hits/Hitcount
+trigger1 = 1 || var(2) := 0 ;Armor Var for counting
+trigger1 = 1 || var(3) := const(size.height) ;Var for when to start hitting
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, Track Opponent]
+type = Null
+trigger1 = 1 || fvar(1) := abs(pos x - enemynear, pos x)
+trigger1 = 1 || fvar(2) := (enemynear,pos y - pos y)
+trigger1 = 1 || fvar(3) := ((fvar(1)**2 + fvar(2)**2) **0.5) ;Calculate Distance
+trigger1 = 1 || fvar(4) := fvar(4)+0.09 ;Acceleration
+ignorehitpause = 1
+
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+
+[State 0, BindToRoot]
+type = BindToRoot
+trigger1 = !prevstateno
+time = 1
+pos = -10,-170
+persistent = 0
+
+[State 0, Scale DMG]
+type = Null
+trigger1 = Movehit = 1
+trigger1 = 1 || root,cond(1,fvar(13) := fvar(13) + 1,0) ;Scales Damage 
+
+
+
+[State 0, Go]
+type = VelSet
+trigger1 = var(0) >= var(3)
+x = (fvar(1)/fvar(3))*fvar(4)
+y = (fvar(2)/fvar(3))*(fvar(4)/3)
+
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = pos y >= -30 
+y = -30
+
+
+
+[State 1315, Hit]
+type=hitdef
+trigger1= var(0) >= var(3) ;Superpause OVER
+trigger1 = var(0)%4 = 0
+priority=4,Hit
+attr = A,HP
+damage = ceil(cond(root,fvar(11) * 45 < 7, 7, (root,fvar(11)) * 45)), 1
+animtype = Hard
+hitflag = MAFD
+guardflag=MA
+pausetime= 4,12
+sparkno = S7030
+guard.sparkno = S7000
+sparkxy = -10,-20
+hitsound  = S999,0
+guardsound = s6,0
+ground.type=High
+ground.slidetime=18
+ground.hittime=18
+guard.hittime = 13
+ground.velocity=-5,-4
+down.velocity = -5,-6
+ground.cornerpush.veloff=0
+air.velocity=-5,-6
+getpower= 0,0
+givepower = 35,35
+envshake.time=10
+envshake.freq=70
+envshake.ampl=6
+fall = 1
+fall.recover = 0
+air.fall=1
+yaccel=.5
+p1sprpriority = 5
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,AA,AT
+time = 1
+ignorehitpause = 1
+
+[State 0, Hitby]
+type = Hitby
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+
+[State 0, Hitoverride]
+type = Hitoverride
+trigger1 = 1
+attr = SCA,AP
+stateno = stateno
+slot = 0
+time = 1
+
+[State 0, Add to Armor Hits]
+type = Null
+trigger1 = prevstateno 
+trigger1 = 1 || var(2) := var(2)+1
+persistent = 0
+ignorehitpause = 1
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = movecontact
+trigger2 = var(2) >= var(1)
+trigger3 = root,movetype = H
+value = cond(var(2) >= var(1),stateno+1,stateno)
+ctrl = 0
+
+
+[State 0, Time]
+type = Null
+trigger1 = 1 || var(0) := var(0)+1 
+
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = frontedgedist <= -120
+
+
+
+;Finish Buster Leave Helper
+[Statedef 2016]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+sprpriority = 5
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !time
+value = S2000,12
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+
+
+
+;Galick Gun
+[Statedef 2020]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = -1000
+
+
+[State 0, Reset Superpause On]
+type = Null
+trigger1 = 1 || var(14) := 0 ;Turn Superpause Off
+trigger1 = 1 || var(15) := 0 ;Superpause Time
+trigger1 = 1 || var(16) := 40 ;Fire Time
+trigger1 = 1 || var(17) := 0 ;For Firing Galick Gun Helpers
+trigger1 = 1 || fvar(2) := 6 ;Max Galick Gun Helpers
+persistent = 0
+
+
+[State 0, Turn]
+type = Turn
+trigger1 = time <= 0 
+trigger1 = p2dist x <= -12
+persistent = 0
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = anim = stateno && animelemno(0) >= 2
+flag = noBG
+flag2 = noFG
+
+[State 3000, superpause]
+type = superpause
+trigger1 = anim = stateno && animelemtime(2) = 0
+trigger1 = 1 || var(15) := time+30 ;Superpause time
+trigger1 = 1 || var(14) := 1 ;Turn Superpause On
+time = var(15)
+p2defmul = 1
+unhittable = 1
+anim = -1
+sound = s2350,3
+darken = 0
+movetime = var(15)
+persistent = 0
+
+[State 0, Charge]
+type = PlaySnd
+trigger1 = anim = stateno 
+value = S2000,13
+persistent = 0
+
+
+[State 0, Super FX]
+type = Explod
+trigger1 = anim = stateno && animelemtime(2) = 0
+anim = 2003
+id = 2003
+pos = 4,-106 
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+removetime = -2
+sprpriority = 8
+ownpal = 1
+bindtime = -1
+scale = 1,1
+persistent = 0
+
+
+[State 0, Charge Ball FX]
+type = Explod
+trigger1 = anim = stateno && animelemtime(4) = 0
+anim = stateno+7
+ID = stateno+7
+pos = 4,-106
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+removetime = -1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit
+scale = 1,1
+persistent = 0
+
+
+[State 0, Fire]
+type = ChangeAnim
+trigger1 = anim = stateno && time >= var(15) && var(14)
+value = anim+1
+persistent = 0
+
+
+[State 0, Galick Gun]
+type = Helper
+triggerall = var(17) <= fvar(2) ;Fire Count
+trigger1 = anim = stateno+1 && (animelem = 1 || time%5 = 0)
+trigger1 = 1 || var(17) := var(17)+1
+stateno = stateno+5
+ID = stateno+5
+postype = P1
+pos = 0,0
+size.height = (var(17) >= fvar(2)) ;To note as final hit
+name = "Galick Gun"
+
+[State 0, Goes SND]
+type = PlaySnd
+trigger1 = anim = stateno+1
+value = S2000,2
+persistent = 0
+
+[State 0, Remove Charge Ball FX]
+type = RemoveExplod
+trigger1 = anim = stateno+1
+id = stateno+7
+ignorehitpause = 1
+persistent = 0
+
+
+
+[State 0, Fall]
+type = ChangeState
+trigger1 = anim = stateno+1 && time >= var(15)+var(16)
+value = stateno+1
+ctrl = 0
+
+
+
+
+;Galick Gun Fall
+[Statedef 2021]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+anim = 44
+velset = 0,0
+
+
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = 1 
+y = .45
+
+
+
+[State 0, Land]
+type = ChangeState
+trigger1 = pos y >= 0 && vel y > 0
+value = stateno+1
+ctrl = 0
+
+
+
+;Galick Gun Land
+[Statedef 2022]
+type = S
+physics = N
+movetype = I
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = 1
+y = 0
+
+
+[State 0, Landing Sound]
+type = PlaySnd
+trigger1 = 1
+value = 40, 0
+persistent = 0
+
+[state 0, Land FX]
+type = helper
+trigger1 = 1
+name = "LandFX"
+StateNo = 17100
+id = 17100
+postype = P1
+ownpal = 1
+keyctrl = 0
+supermovetime = 99999
+pausemovetime = 99999
+persistent = 0
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+
+
+
+
+;Galick Gun Helper
+[Statedef 2025]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+velset = 10,10
+sprpriority = 5
+
+
+[State 0, AngleDraw]
+type = AngleDraw
+trigger1 = 1 
+value = -45
+ignorehitpause = 1
+
+
+
+[State 0, Projectile]
+type = Projectile
+trigger1 = (P2BodyDist X = [-90,90]) && (P2BodyDist Y = [-90,90])
+ProjID = 93999999999
+projanim = 1
+projremovetime = 2
+offset = -400,0
+postype = p1
+attr = A,HP        ;change this to whatever your projectile is set
+ignorehitpause = 1
+guardflag = MA
+guard.dist = 1999
+projedgebound = 1600
+projstagebound = 1600
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = !prevstateno
+value = stateno
+persistent = 0
+
+
+
+
+[State 0, Setup]
+type = Null
+triggerall = !prevstateno
+trigger1 = 1 || var(0) := 0 ;Time
+trigger1 = 1 || var(1) := 1 ;Armor Hits/Hitcount
+trigger1 = 1 || var(2) := 0 ;Armor Var for counting
+trigger1 = 1 || var(3) := const(size.height) ;Var for when to be last hit
+ignorehitpause = 1
+persistent = 0
+
+
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+
+[State 0, BindToRoot]
+type = BindToRoot
+trigger1 = !prevstateno
+time = 1
+pos = 47,-38
+persistent = 0
+
+[State 0, Scale DMG]
+type = Null
+trigger1 = Movehit = 1
+trigger1 = 1 || root,cond(1,fvar(13) := fvar(13) + 1,0) ;Scales Damage 
+
+
+[State 3005, hit]
+type = hitdef
+trigger1 = 1
+attr = A,HP
+hitflag = MAFd
+guardflag = MA
+priority = 7,Hit
+damage = ceil(cond((root,fvar(11)) * 20 < 7, 7, (root,fvar(11)) * 20)), 3
+getpower = 0,0
+givepower = 35,35
+pausetime = 4,6
+animtype = Back
+air.animtype = Back
+fall.animtype = Back
+ground.type = High
+air.type = Low
+ground.hittime = 16
+ground.slidetime = 16
+guard.hittime = 16
+air.hittime = 13
+airguard.ctrltime = 16
+ground.velocity= 0,0
+guard.velocity = -9
+air.velocity = -5.5,-3.9
+airguard.velocity = -5.5, -1.5 
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+airguard.cornerpush.veloff = 0
+yaccel = .5
+fall= 1
+air.fall = 1
+fall.recover = 0
+fall.recovertime = 13
+sparkno = -1
+hitsound   = s999,0
+guardsound = S6,1
+envshake.time = 16
+envshake.ampl = 6
+envshake.freq = 100
+forcestand = 1
+palfx.sinadd=64,64,64,4
+palfx.mul=128,128,128
+palfx.time=32
+p1sprpriority = 5
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,AA,AT
+time = 1
+ignorehitpause = 1
+
+[State 0, Hitby]
+type = Hitby
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+
+[State 0, Hitoverride]
+type = Hitoverride
+trigger1 = 1
+attr = SCA,AP
+stateno = stateno
+slot = 0
+time = 1
+
+[State 0, Add to Armor Hits]
+type = Null
+trigger1 = prevstateno 
+trigger1 = 1 || var(2) := var(2)+1
+persistent = 0
+ignorehitpause = 1
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = movecontact
+trigger2 = var(2) >= var(1)
+trigger3 = root,movetype = H
+trigger4 = pos y >= 0 && vel y > 0
+value = cond(var(2) >= var(1) || pos y >= 0,stateno+1,stateno)
+ctrl = 0
+
+
+
+
+
+;Galick Gun Helper Fade
+[Statedef 2026]
+type = A
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = -1,-1
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+[State 0, AngleDraw]
+type = AngleDraw
+trigger1 = 1 
+value = -45
+ignorehitpause = 1
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = 1
+value = S999,0
+persistent = 0
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+ignorehitpause = 1
+persistent = 0
+
+
+;Another End
+[Statedef 2030]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = -1000

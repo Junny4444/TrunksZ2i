@@ -1,0 +1,3608 @@
+;================================
+; Special and EX moves
+;================================
+
+
+;===========================================================================
+; <<<<< SLASHING CHOP >>>>>
+; Charge state 1 = 1300
+; Charge state 2 (when hit) = 1301
+; Actual attack = 1302
+; Helper for repel = 1305
+; Destroyed helper = 1306
+; Reflect with random projectile = 1308
+; Reflected projectile = 1315
+; Reflected projectile explods = 1316
+; Custom state when hit by slashing chop max charge = 1320
+;===========================================================================
+;Focus Strike - charge state 1
+;This state covers the charging aspect of the Focus Strike attack at the start.
+[Statedef 1300]
+type = S
+movetype = I
+physics = S
+juggle = 10
+anim = 1300
+ctrl = 0
+poweradd = 0
+velset = 0,0
+ 
+[State 900, starting value]
+type = VarSet
+triggerall = PrevStateNo != 9000
+trigger1 =! time
+fvar(9) = 0
+
+[State 0, HitOverride] ;5.1 No Armor After Z Escape
+type = HitOverride
+triggerall = ifelse((PrevStateNo = 8452), time >= 1, 1)
+trigger1 = StateNo = 1300
+attr = SCA, AA,AP   ;SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+stateno = 1301
+time = 1
+ 
+[State 900, adding to value]
+type = VarAdd
+trigger1 = time >= 1
+fv = 9
+value = 1
+persistent = 1
+
+[State 8000, flash]
+type = PalFX
+trigger1 = time =10 
+add = 40, 30, -40
+sinadd = 50,50,50,16
+time = 40
+
+ 
+[State 900, dash cancel back]
+type = ChangeState
+trigger1 = time >= 8 && !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016)) && !AILevel
+trigger2 = time >= 8 && AILevel>0 && numenemy && (enemynear,vel x>=1)
+trigger3 = time >= 8 && AILevel>0 && numenemy && (P2Dist X >50) && P2MoveType = A && P2StateType = A
+value = Cond(P2Dist X < -12, 100, 105)
+ 
+[State 900, dash cancel forward]
+type = ChangeState
+trigger1 = time >= 8 && !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001016)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001064)) && !AILevel
+trigger2 = time >= 8 && AILevel>0 && numenemy && (enemynear,vel x<=1) 
+value = Cond(P2Dist X < -12, 105, 100)
+ 
+[State 900, stopping early]
+type = ChangeState
+triggerall = animelemtime(7) >= 0 
+trigger1 = command != "holdc" && command !="holdz"
+trigger2 = Ailevel>=1&&numenemy&&(enemynear,inguarddist)&&Movetype=A
+value = 1302
+ 
+[State 900, fully charged]
+type = ChangeState
+trigger1 = fvar(9)>=60
+value = 1302
+ 
+;Dash Cancel back upon movehit
+[State 1302, dash cancel backward]
+type = ChangeState
+trigger1 = time >= 8 && movehit && !AILevel
+trigger1 = (cond(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (cond(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016))
+trigger2 = AILevel>=1 && movehit && random<150
+value = Cond(P2Dist X < -12, 100, 105)
+ignorehitpause = 1
+ 
+;Dash Cancel fwd upon movehit
+[State 1302, dash cancel forward]
+type = ChangeState
+trigger1 = Movehit && Time >= 8
+trigger1 = !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001016)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001064)) && !AILevel
+trigger2 = AILevel>=8 && movehit
+trigger2 = time >= 8 && AILevel>0 && movehit && random < 200*(AIlevel ** 2 / 64.0)
+value = Cond(P2Dist X < -12, 105, 100)
+ignorehitpause = 1
+ 
+;Dash Cancels upon movecontact
+[State 1302, dash cancel backward]
+type = ChangeState
+triggerall = P2Dist X >= -12
+trigger1 = time >= 8 && moveguarded && !AILevel
+trigger1 = (cond(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (cond(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016))
+trigger2 = AILevel>=1 && moveguarded && random<150
+value = 105
+;ignorehitpause = 1
+ 
+;---------------------------------------------
+;Focus Strike - charge state 2
+;This state covers the charging aspect of the Focus Strike attack if hit
+[Statedef 1301]
+type = S
+movetype = I
+physics = S
+juggle = 10
+ctrl = 0
+poweradd = 0
+velset = 0,0
+
+[State grabgethitvar]
+type = null
+triggerall = gethitvar(hitshaketime)
+trigger1 = 1 || fvar(34) := floor(gethitvar(hitshaketime)*0.5)
+persistent = 0
+
+;[State 901, life removal]
+;type = LifeAdd
+;trigger1 = 1 || var(20) := 0
+;value = -(gethitvar(damage))
+;kill = 1
+;persistent = 0
+
+;[State puase]
+;type = pause
+;triggerall = alive
+;trigger1 = time < fvar(34)
+;time = 1
+;movetime = 1
+
+; This part covers the after effects of getting hit from earlier.
+;[state 901, no more saving hit]
+;type = varset
+;trigger1 = time = 1
+;var(20) = 0
+
+[State 8000, hitsnd]
+type = Playsnd
+trigger1 = time <= 0
+trigger1 = 1|| var(20) := 0 ;No more saving hit
+value = 1301,0
+persistent = 0
+
+[State hit palfx#]
+type = palfx
+trigger1 = time < fvar(34)
+time = 1
+add = 256-floor(time*floor(256/fvar(34))),256-floor(time*floor(256/fvar(34))),256-floor(time*floor(256/fvar(34)))
+
+[State 8000, flash]
+type = PalFX
+trigger1 = time >= fvar(34)
+trigger1 = time%10=0
+add = 150, 30, 30
+sinadd = 50,50,50,16
+time = 10
+
+[State 901, Killed]
+type = ChangeState
+trigger1 = life <= 0
+value = 5950
+ 
+; This ctrl changes the animframe back to the last active one
+[State 901, ChangeAnim]
+type = ChangeAnim
+trigger1 = time < fvar(34)
+value = 1300
+elem = var(23)
+ 
+; This varset is the continuation of charging
+[State 901, adding to charge]
+type = VarAdd
+trigger1 = time >= fvar(34)
+fv = 9
+value = 1
+persistent = 1
+ 
+; These change states control dash cancels and moving into the attack portion
+[State 900, dash cancel back]
+type = ChangeState
+trigger1 = time >= fvar(34)+8 && !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016)) && !AILevel
+trigger2 = time >= fvar(34)+8 && AILevel>0 && numenemy && (enemynear,vel x>=1)
+trigger3 = time >= fvar(34)+8 && AILevel>0 && numenemy && (P2Dist X >50) && P2MoveType = A && P2StateType = A
+value = Cond(P2Dist X < -12, 100, 105)
+ 
+[State 900, dash cancel forward]
+type = ChangeState
+trigger1 = time >= fvar(34)+8 && !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001016)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001064)) && !AILevel
+trigger2 = time >= fvar(34)+8 && AILevel>0 && numenemy && (enemynear,vel x<=1) 
+value = Cond(P2Dist X < -12, 105, 100)
+ 
+[State 901, early release]
+type = ChangeState
+trigger1 = time >= fvar(34)+8 && command != "holdc" && command !="holdz" && !AILevel
+trigger2 = AILevel && numenemy && (enemynear,inguarddist) || (enemynear, hitdefattr = SCA, NP, SP)
+value = 1302
+ 
+[State 901, fully charged]
+type = ChangeState
+trigger1 = fvar(9)>=60
+value = 1302
+
+;----------------------------------------
+;Focus Attack - actual attack
+[Statedef 1302]
+type = S
+movetype = A
+physics = S
+juggle = 10
+anim = 1301
+ctrl = 0
+velset = 0,0
+
+
+[State 0, Reset Temp Var]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+;animate through blur anim on hitpause code (only use this if an attack can hit on a blur frame) this will be the only example given
+    [State 200, Time Offset]
+    type = VarSet
+    trigger1 = moveContact = 1
+    var(15) = Time
+    ignorehitpause = 1
+    persistent = 0
+
+    [State 200, Play Anim]
+    type = ChangeAnim
+    triggerall = Animelemno(0) = 4
+    trigger1 = hitPauseTime = [1,11 - (5 - var(15))] ;[1,10 - (5 - var(15))] means [1,10 {change the 10 to the hitpausetime} - (5 {change the 5 to how long it takes before you get to the frame you want the pause to stay on}- var(15))]
+    value = anim
+    elem = 5
+    ignorehitpause = 1
+;end blur code
+ 
+;PalFX sctrls; the first removes any earlier stuff, and the second the white flash that appears if you have maxed out focus
+[state 901, cancel earlier fx flash]
+type = PalFx
+trigger1 = time = 0
+add = 0,0,0
+time = 0
+ 
+[state 901, bright flash if maxed out]
+type = PalFx
+triggerall = FVar(9) = 60
+trigger1 = time = 1
+add = 128,128,128
+sinadd = -128,-128,-128,32
+time = 8
+
+
+[State 220, snd]
+type = playsnd
+trigger1 = animelem=3
+value = 3,20+random%4
+channel = -1
+
+[State 1302, 2]
+type = PlaySnd
+trigger1 = AnimElem = 4 
+value = 0,8
+
+
+[State 4000, Invincible]
+type = NotHitBy
+trigger1 = animelemtime(3) >= 0 && animelemtime(8) < 0
+value = ,NP, SP
+
+[State 1300, repel helper]
+type = helper
+trigger1 = animelemtime(4) = 0
+helpertype = normal
+stateno = 1305
+ID = 1305
+name = "repel"
+postype = p1
+pos = 65, -40
+
+[state 1215, Smoke FX]
+type = explod
+trigger1 = animelemtime(4)=1
+anim = 1206+(var(2)=0)
+id = 1206
+pos = 30,0
+postype = P1
+sprpriority = -3
+ownpal = 1
+removetime = -2
+persistent = 0
+ignorehitpause = 1
+
+; The hitdef used depends on the how long you've been charging. In case you are wondering why there are 2 versions of each lvl's
+; hitdef, the second one has been refined to compensate for hitting air opponents.
+; LV 1
+[State 902, 0-30]
+type = HitDef
+triggerall = P2stateno != [5020,5040]
+triggerall = p2stateno != [154,155]
+trigger1 =  !MoveContact && !MoveReversed && (FVar(9) < 60)
+attr = S, NA
+damage = 32,0
+animtype = Hard
+guardflag = M
+hitflag = M
+priority = 4, Hit
+pausetime = 9, 9
+guard.pausetime = 12,10
+sparkno = s7054
+guard.sparkno = s7000
+sparkxy = -30,-20
+hitsound   = s5, 10
+guardsound = S6,0
+ground.type = Low
+ground.slidetime = 20  ;14
+ground.hittime  = 20   ;14
+ground.velocity = -8.95
+guard.slidetime = 18
+guard.hittime = 18
+guard.ctrltime = 12
+airguard.velocity = -3.5,-4
+air.type = High
+air.velocity = -3.5,-6
+air.hittime = 9
+getpower = 101,101
+givepower = 35,35
+ground.cornerpush.veloff = -7.25
+air.cornerpush.veloff = 0
+yaccel = .55
+air.fall = 1
+air.juggle = 15
+fall.envshake.ampl = ID
+fall = (p2movetype=H)
+ 
+[State 902, 0-30]
+type = HitDef
+triggerall = P2stateno != [5020,5040]
+triggerall = p2stateno != [154,155]
+triggerall = p2statetype = A
+trigger1 = !MoveContact && !MoveReversed && (FVar(9) < 60)
+attr = S, NA
+damage= 32,0
+animtype = Hard
+guardflag = A
+hitflag = A
+priority = 4, Hit
+pausetime = 9, 9
+sparkno = s7054
+guard.sparkno = s7000
+sparkxy = -30,-20
+hitsound   = s5, 10
+guardsound = S6,0
+ground.type = Low
+ground.slidetime = 20  ;14
+ground.hittime  = 20   ;14
+ground.velocity = -6.95
+guard.slidetime = 18
+guard.hittime = 18
+guard.ctrltime = 12
+airguard.velocity = -3.5,-4
+air.type = High
+air.velocity = -3.5,-6
+air.hittime = 9
+getpower = 101,101
+givepower = 35,35
+ground.cornerpush.veloff = -7.25
+air.cornerpush.veloff = 0
+yaccel = .55
+air.fall = 1
+air.juggle = 15
+fall.envshake.ampl = ID
+fall = (p2movetype=H)
+ 
+;LV 2 MAX 1-limiter
+[State 902, max-charge] 
+type = HitDef 
+triggerall = P2stateno != [5020,5040]
+triggerall = p2stateno != [154,155]
+triggerall = ifelse(enemy,time <= 10,enemy, prevstateno != 5300,1) ;Checks if the opponent has been in the dizzy state for the past 10 ticks 
+triggerall = p2stateno != 5300 ;Checks if the opponent is in the dizzy state
+trigger1 = !MoveContact && !MoveReversed && FVar(9) = 60
+attr = S, NA
+damage = 59,0
+animtype = Hard
+;guardflag = MA ;<-- Commented out as you will not be blocking this. This will hurt, and you will fall!
+hitflag = MAF
+priority = 4, Hit
+pausetime = 14, 14
+sparkno = s7100
+guard.sparkno = s7000
+sparkxy = -30,-40
+hitsound   = s5, 11
+guardsound = S6,0
+ground.type = Low
+ground.slidetime = 20  ;14
+ground.hittime  = 20   ;14
+ground.velocity = -4.95
+guard.slidetime = 18
+guard.hittime = 18
+guard.ctrltime = 12
+airguard.velocity = -3.5,-4
+air.type = High
+air.velocity = -3.5,-6
+air.hittime = 9
+getpower = 101,101
+givepower = 35,35
+ground.cornerpush.veloff = -7.25
+air.cornerpush.veloff = 0
+yaccel = .55
+fall.envshake.ampl = ID
+;p2stateno = 1320 ; <- Opponent sent to flying state
+ID = 1320
+
+; LV 2 MAX
+[State 902, max-charge]
+type = HitDef
+triggerall = !Numexplod(5050)
+triggerall = !MoveContact && !MoveReversed && FVar(9) = 60
+trigger1 = p2stateno = 5300 ;Checks if the opponent is in the dizzy state
+trigger2 = ifelse(enemy,time <= 10,enemy, prevstateno = 5300,0)
+trigger3 = NumExplod(1302)
+trigger4 = P2MoveType = H 
+attr = S, NA
+damage = 59,0
+animtype = Hard
+;guardflag = MA ;<-- Commented out as you will not be blocking this. This will hurt, and you will fall!
+hitflag = MAF
+priority = 4, Hit
+pausetime = 14, 14
+sparkno = s7100
+guard.sparkno = s7000
+sparkxy = -30,-40
+hitsound   = s5, 11
+guardsound = S6,0
+ground.type = Low
+ground.slidetime = 20  ;14
+ground.hittime  = 20   ;14
+ground.velocity = -4.95
+guard.slidetime = 18
+guard.hittime = 18
+guard.ctrltime = 12
+airguard.velocity = -3.5,-4
+air.type = High
+air.velocity = -3.5,-6
+air.hittime = 9
+getpower = 101,101
+givepower = 35,35
+ground.cornerpush.veloff = -7.25
+air.cornerpush.veloff = 0
+yaccel = .55
+air.fall = 1
+air.juggle = 15
+fall.envshake.ampl = ID
+;p2stateno = 1320 ; <- Opponent sent to flying state
+ID = 1322
+
+
+; LV 2 MAX
+[State 902, max-charge]
+type = HitDef
+triggerall = Numexplod(5050)
+triggerall = !MoveContact && !MoveReversed && FVar(9) = 60
+trigger1 = p2stateno = 5300 ;Checks if the opponent is in the dizzy state
+trigger2 = ifelse(enemy,time <= 10,enemy, prevstateno = 5300,0)
+trigger3 = NumExplod(1302)
+trigger4 = P2MoveType = H 
+attr = S, NA
+damage = 59,0
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 14, 14
+sparkno = s7100
+guard.sparkno = s7000
+sparkxy = -30,-40
+hitsound   = s5, 11
+guardsound = S6,0
+ground.type = Low
+ground.slidetime = 20  ;14
+ground.hittime  = 20   ;14
+ground.velocity = -4.95
+guard.slidetime = 18
+guard.hittime = 18
+guard.ctrltime = 12
+airguard.velocity = -3.5,-4
+air.type = High
+air.velocity = -3.5,-6
+air.hittime = 9
+getpower = 101,101
+givepower = 35,35
+ground.cornerpush.veloff = -7.25
+air.cornerpush.veloff = 0
+yaccel = .55
+air.fall = 1
+air.juggle = 15
+fall.envshake.ampl = ID
+;p2stateno = 1320 ; <- Opponent sent to flying state
+ID = 1322
+
+;Focus Limiter 2 Limiter
+[State 0, Explod]
+type = Explod
+trigger1 = !NumExplod(1302)
+trigger1 = NumTarget(1302)
+anim = 15999
+ID = 1302
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 0, TargetState]  ;Limiter state
+type = TargetState
+triggerall = Numtarget(1322)
+trigger1 = !(Target,ishelper)
+trigger1 = movehit = 1
+value = 1322
+ID = 1322
+ignorehitpause = 1
+persistent = 0
+
+[State 0, TargetState]  ;New state
+type = TargetState
+triggerall = Numtarget(1320)
+trigger1 = !(Target,ishelper)
+trigger1 = movehit = 1
+value = 1320
+ID = 1320
+ignorehitpause = 1
+persistent = 0
+ 
+[State 902, fvar reset]
+type = VarSet
+trigger1 = !AnimTime
+fvar(9) = 0
+
+[State 0, AttackDist]
+type = AttackDist
+;trigger1 = Anim = 1203
+trigger1 = AnimElemTime(3) >= 0
+value = 0
+ 
+;Dash Cancel back upon movehit
+[State 1302, dash cancel backward]
+type = ChangeState
+trigger1 = time >= 8 && movehit && !AILevel
+trigger1 = (cond(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (cond(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016))
+trigger2 = AILevel>=1 && movehit && random<150
+value = Cond(P2Dist X < -12, 100, 105)
+ignorehitpause = 1
+ 
+;Dash Cancel fwd upon movehit
+[State 1302, dash cancel forward]
+type = ChangeState
+trigger1 = Movehit && Time >= 8
+trigger1 = !AILevel && (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001016)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001064)) && !AILevel
+trigger2 = AILevel>=8 && movehit
+trigger2 = time >= 8 && AILevel>0 && movehit && random < 200*(AIlevel ** 2 / 64.0)
+value = Cond(P2Dist X < -12, 105, 100)
+ignorehitpause = 1
+ 
+;Dash Cancels upon movecontact
+;[State 1302, dash cancel backward]
+;type = ChangeState
+;triggerall = P2Dist X >= -12
+;trigger1 = time >= 8 && moveguarded && !AILevel
+;trigger1 = (cond(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (cond(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016))
+;trigger2 = AILevel>=1 && moveguarded && random<150
+;value = 105
+;ignorehitpause = 1
+
+ 
+[State 902, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+;----------------------------------------
+;Sword Rekka 1
+[Statedef 1000]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+velset = 0,0
+
+
+[State 0, Assign Button Strength and Xvel]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := -1 
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) := 1 
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 3
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 1 && anim = stateno
+x = 5+var(16)
+
+
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .28,0)
+
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = 1000 && !animtime
+value = 1000020
+
+
+[State 0, Stop]
+type = VelSet
+trigger1 = anim = 1000020
+x = cond(vel x > 1,1,0)
+persistent = 0
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 3 && anim = 1000
+value = S0,8
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 4 && anim = 1000
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 27 < 7, 7, fvar(11) * 27)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 12,12
+guard.pausetime = 11,11
+sparkno = s7057
+guard.sparkno = s7000
+sparkxy = -15,-70
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 12
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+
+[State 0, Followup]
+type = ChangeState
+triggerall = anim = 1000 && animelemtime(4) >= 0 && movecontact
+triggerall = command = "holdfwd" 
+trigger1 = numexplod(90000200) || numexplod(90000205) || numexplod(90000210) || numexplod(90000215) || numexplod(90000220) || numexplod(90000225)
+value = 1000000
+ctrl = 0
+
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 1000020 && !animtime
+value = 0
+ctrl = 1
+
+
+
+
+
+
+
+
+;----------------------------------------
+;Sword Rekka 2
+[Statedef 1000000]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+
+
+[State 0, Reset Temp Var]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+;animate through blur anim on hitpause code (only use this if an attack can hit on a blur frame) this will be the only example given
+    [State 200, Time Offset]
+    type = VarSet
+    trigger1 = moveContact = 1
+    var(15) = Time
+    ignorehitpause = 1
+    persistent = 0
+
+    [State 200, Play Anim]
+    type = ChangeAnim
+    triggerall = Animelemno(0) = 2
+    trigger1 = hitPauseTime = [1,9 - (5 - var(15))] ;[1,10 - (5 - var(15))] means [1,10 {change the 10 to the hitpausetime} - (5 {change the 5 to how long it takes before you get to the frame you want the pause to stay on}- var(15))]
+    value = anim
+    elem = 3
+    ignorehitpause = 1
+;end blur code
+
+[State 0, Assign Button Strength and Xvel]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := 0
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) := 1 
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 3
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 1 && anim = stateno
+x = 3+var(16)
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 1 && anim = stateno
+value = S0,7
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .28,0)
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = stateno
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 23 < 7, 7, fvar(11) * 23)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 9,9
+guard.pausetime = 9,9
+sparkno = s7054
+guard.sparkno = s7000
+sparkxy = -15,-55
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 11
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+[State 0, Followup]
+type = ChangeState
+triggerall = anim = stateno && animelemtime(2) >= 0 && movecontact
+triggerall = command = "holdfwd" 
+trigger1 = numexplod(90000200) || numexplod(90000210) || numexplod(90000220) 
+value = stateno+5
+ctrl = 0
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = 1000020
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 1000020 && !animtime
+value = 0
+ctrl = 1
+
+;Sword Rekka 3
+[Statedef 1000005]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+
+
+[State 0, Reset Temp Var]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+;animate through blur anim on hitpause code (only use this if an attack can hit on a blur frame) this will be the only example given
+    [State 200, Time Offset]
+    type = VarSet
+    trigger1 = moveContact = 1
+    var(15) = Time
+    ignorehitpause = 1
+    persistent = 0
+
+    [State 200, Play Anim]
+    type = ChangeAnim
+    triggerall = Animelemno(0) = 2
+    trigger1 = hitPauseTime = [1,9 - (5 - var(15))] ;[1,10 - (5 - var(15))] means [1,10 {change the 10 to the hitpausetime} - (5 {change the 5 to how long it takes before you get to the frame you want the pause to stay on}- var(15))]
+    value = anim
+    elem = 3
+    ignorehitpause = 1
+;end blur code
+
+[State 0, Assign Button Strength and Xvel]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := 0
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) := 1 
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 3
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 1 && anim = stateno
+x = 1+var(16)
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 1 && anim = stateno
+value = S0,7
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .28,0)
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = stateno
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 22 < 7, 7, fvar(11) * 22)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 9,9
+guard.pausetime = 9,9
+sparkno = s7052
+guard.sparkno = s7000
+sparkxy = -15,-30
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 18
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+[State 0, Followup]
+type = ChangeState
+triggerall = anim = stateno && animelemtime(2) >= 0 && movecontact
+triggerall = command = "holdfwd" 
+trigger1 = numexplod(90000200) || numexplod(90000210) || numexplod(90000220) 
+value = stateno+5
+ctrl = 0
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = 1000020
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 1000020 && !animtime
+value = 0
+ctrl = 1
+;Sword Rekka 4
+[Statedef 1000010]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+
+
+[State 0, Reset Temp Var]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+;animate through blur anim on hitpause code (only use this if an attack can hit on a blur frame) this will be the only example given
+    [State 200, Time Offset]
+    type = VarSet
+    trigger1 = moveContact = 1
+    var(15) = Time
+    ignorehitpause = 1
+    persistent = 0
+
+    [State 200, Play Anim]
+    type = ChangeAnim
+    triggerall = Animelemno(0) = 2
+    trigger1 = hitPauseTime = [1,9 - (5 - var(15))] ;[1,10 - (5 - var(15))] means [1,10 {change the 10 to the hitpausetime} - (5 {change the 5 to how long it takes before you get to the frame you want the pause to stay on}- var(15))]
+    value = anim
+    elem = 3
+    ignorehitpause = 1
+;end blur code
+
+[State 0, Assign Button Strength and Xvel]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := 0
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) := 1 
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 3
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 1 && anim = stateno
+x = 0.5+var(16)
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 1 && anim = stateno
+value = S0,7
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .28,0)
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = stateno
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 21 < 7, 7, fvar(11) * 21)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 9,9
+guard.pausetime = 9,9
+sparkno = s7059
+guard.sparkno = s7000
+sparkxy = -30,-15
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 18
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+[State 0, Followup]
+type = ChangeState
+triggerall = anim = stateno && animelemtime(2) >= 0 && movecontact
+triggerall = command = "holdfwd" 
+trigger1 = numexplod(90000200) || numexplod(90000210) || numexplod(90000220) 
+value = stateno+5
+ctrl = 0
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = 1000020
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 1000020 && !animtime
+value = 0
+ctrl = 1
+
+;Sword Rekka 5
+[Statedef 1000015]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+
+
+[State 0, Reset Temp Var]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+;animate through blur anim on hitpause code (only use this if an attack can hit on a blur frame) this will be the only example given
+    [State 200, Time Offset]
+    type = VarSet
+    trigger1 = moveContact = 1
+    var(15) = Time
+    ignorehitpause = 1
+    persistent = 0
+
+    [State 200, Play Anim]
+    type = ChangeAnim
+    triggerall = Animelemno(0) = 2
+    trigger1 = hitPauseTime = [1,12 - (5 - var(15))] ;[1,10 - (5 - var(15))] means [1,10 {change the 10 to the hitpausetime} - (5 {change the 5 to how long it takes before you get to the frame you want the pause to stay on}- var(15))]
+    value = anim
+    elem = 3
+    ignorehitpause = 1
+;end blur code
+
+[State 0, Assign Button Strength and Xvel]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := -1
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) := 1
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 2
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 2 && anim = stateno
+x = 1+var(16)
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 2 && anim = stateno
+value = S0,8
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .3,0)
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = stateno
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 45 < 7, 7, fvar(11) * 45)), 2
+hitflag = MAF
+guardflag = MA
+pausetime = 12,12
+guard.pausetime = 12,12
+sparkno = s7060
+guard.sparkno = s7000
+sparkxy = -20,-30
+hitsound   = s5, 10
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -4,2
+guard.hittime = 15
+guard.velocity = -6
+air.velocity = -3,2
+envshake.time = 12
+envshake.freq = 60
+envshake.ampl = 3
+fall = 1
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = 1000020
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 1000020 && !animtime
+value = 0
+ctrl = 1
+;----------------------------------------
+;EX Sword Rekka
+[Statedef 1005]
+type = S
+movetype = A
+physics = N
+anim = stateno
+ctrl = 0
+velset = 0,0
+poweradd = -500
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = animelem = 2 && anim != 1000020
+x = 7.5
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = animelem = 2 && anim != 1000020
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+persistent = 0
+ignorehitpause = 1
+scale = .8,.8
+
+
+[State 0, EX SND]
+type = playsnd
+trigger1 = time <= 0
+value = 7,0
+channel = 0
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = 1
+add = 40, 30, -40
+time=1
+ignorehitpause = 1
+
+
+[State 0, EX Afterimage]
+type = AfterImage
+trigger1 = 1
+time = 20
+timegap= 1
+framegap= 4
+length= 6
+palbright = 40,30,-40
+palcontrast = 256,206,206
+trans = add1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+x = cond(vel x > 0, vel x - .25,0)
+
+
+
+[State 0, Put Sword Away]
+type = ChangeAnim
+trigger1 = anim != 1000020 && !animtime
+value = 1000020
+
+[State 0, Sword Swing SND]
+type = PlaySnd
+trigger1 = animelemtime(3) = 0 && anim = 1005
+trigger2 = animelemtime(1) = 1 && (anim = [1000000,1000010])
+trigger3 = animelemtime(2) = 0 && anim = 1000015
+value = S0,8
+
+
+[State 0, EX Hit 1]
+type = HitDef
+trigger1 = AnimElem = 4 && anim = 1005
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 39 < 7, 7, fvar(11) * 39)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 10,10
+guard.pausetime = 10,10
+sparkno = s7057
+guard.sparkno = s7000
+sparkxy = -15,-70
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 12
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+
+
+
+[State 0, EX Hit 2]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = 1000000
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 25 < 7, 7, fvar(11) * 25)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 6,6
+guard.pausetime = 6,6
+sparkno = s7054
+guard.sparkno = s7000
+sparkxy = -15,-55
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 11
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+
+[State 0, EX Hit 3]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = 1000005
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 25 < 7, 7, fvar(11) * 25)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 6,6
+guard.pausetime = 6,6
+sparkno = s7052
+guard.sparkno = s7000
+sparkxy = -15,-30
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 18
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+
+
+[State 0, EX Hit 4]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = 1000010
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 28 < 7, 7, fvar(11) * 28)), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 7,7
+guard.pausetime = 7,7
+sparkno = s7059
+guard.sparkno = s7000
+sparkxy = -30,-15
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 18
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+
+
+
+[State 0, EX Hit 5]
+type = HitDef
+trigger1 = AnimElem = 2 && anim = 1000015
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 58 < 7, 7, fvar(11) * 58)), 2
+hitflag = MAF
+guardflag = MA
+pausetime = 10,10
+guard.pausetime = 10,10
+sparkno = s7060
+guard.sparkno = s7000
+sparkxy = -20,-30
+hitsound   = s5, 10
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 21
+ground.hittime = 21
+ground.velocity = -5.5,6
+guard.hittime = 20
+guard.velocity = -6
+air.velocity = -6,6
+envshake.time = 14
+envshake.freq = 65
+envshake.ampl = 4
+fall = 1
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+ID = 1005
+
+
+
+[State 0, Continue Rekkka]
+type = ChangeAnim
+triggerall = anim < 1000015
+trigger1 = movecontact = 1
+value = cond(anim = 1005,1000000,anim + 5)
+
+
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = 1000020 && animelem = 3
+value = S12,1
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = 10000020 && !animtime 
+value = 0
+ctrl = 1
+
+
+
+
+
+;----------------------------------------
+;Broad Strokes (214P)
+[Statedef 1100]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 0,0
+
+
+[State 0, Reset Var(15)]
+type = Null
+trigger1 = 1 || var(15) := 0
+persistent = 0
+
+
+
+[State 0, Assign Button Strength]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || fvar(14) := -4.5 || fvar(15) := -3 || fvar(2) := 30 || fvar(3) := 1 ;Xvel, Yvel DMG, and Chip DMG
+trigger1 = 1 || var(16) := 20 ;Fall Recovertime
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || fvar(14) := -6 || fvar(15) := -5 || fvar(2) := 47 || fvar(3) := 2 ;Xvel, Yvel DMG, and Chip DMG
+trigger2 = 1 || var(16) := 35 ;Fall Recovertime
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || fvar(14) := -1 || fvar(15) := -9 || fvar(2) := 55 || fvar(3) := 2 ;Xvel, Yvel DMG, and Chip DMG
+trigger3 = 1 || var(16) := 50 ;Fall Recovertime
+ignorehitpause = 1
+
+[State 0, Decide Sword Anim]
+type = ChangeAnim
+trigger1 = time <= 0 && var(15) < 3
+value = stateno+Var(15)
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+triggerall = anim = 1102
+trigger1 = animelemno(0) = [2,8]
+value = A,AA
+time = 1
+
+
+[State 0, HitBy]
+type = HitBy
+triggerall = anim = 1102
+trigger1 = animelemno(0) = [2,8]
+value = SC,AA,AP,AT
+time = 1
+
+
+[State 0, Skip Straight to Sword Out]
+type = ChangeAnim
+triggerall = anim = stateno+var(15)
+triggerall = (var(2)&64) != 0 ;Has Sword Already Out Before this Attack, so skip the first 4 animelems
+trigger1 = animelemno(0) < 4
+trigger1 = 1 || var(2) := var(2) - (var(2)&64) ;Remove Bit
+value = Anim
+elem = 4
+persistent = 0
+ignorehitpause = 1
+
+
+
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 2
+value = S12,1
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 7
+value = S0,8
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = animelem = 7 && anim > 1100
+anim = 1207
+id = 1207
+pos = 25,0
+postype = P1
+sprpriority = 4
+ownpal = 1
+removetime = -2
+persistent = 0
+facing = -1
+ignorehitpause = 1
+scale = 1,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 7
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * fvar(2) < 7, 7, fvar(11) * fvar(2))), ceil(fvar(3))
+hitflag = MAF
+guardflag = M
+pausetime = 12,12
+guard.pausetime = 11,11
+sparkno = scond(anim < 1102,7062,-1)
+guard.sparkno = s7000
+sparkxy = -15,-30
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = fvar(14),fvar(15)
+guard.hittime = 18
+guard.velocity = -4
+air.velocity = fvar(14),fvar(15)+2
+fall = 1
+air.fall = 1
+fall.recover = 1
+fall.recovertime = var(16)
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+
+
+[State 0, Hard Hit FX]
+type = Explod
+triggerall = anim = 1102
+trigger1 = movehit
+trigger1 = numtarget
+anim = 7100
+pos = ceil(abs(pos x - target,pos x)),ceil(target,pos y-45)
+persistent = 0
+sprpriority = 5
+bindtime = 1
+removetime = -2
+ignorehitpause = 1
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+
+
+
+
+
+
+
+
+;----------------------------------------
+;EX Broad Strokes (214PP)
+[Statedef 1105]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = -500
+
+
+[State 0, EX SND]
+type = playsnd
+trigger1 = time <= 0
+value = 7,0
+channel = 0
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = 1
+add = 40, 30, -40
+time=1
+ignorehitpause = 1
+
+
+[State 0, EX Afterimage]
+type = AfterImage
+trigger1 = 1
+time = 20
+timegap= 1
+framegap= 4
+length= 6
+palbright = 40,30,-40
+palcontrast = 256,206,206
+trans = add1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = animelemno(0) = [1,8]
+value = A,AA
+time = 1
+
+
+[State 0, HitBy]
+type = HitBy
+trigger1 = animelemno(0) = [1,8]
+value = SC,AA,AP,AT
+time = 1
+
+
+[State 0, Skip Straight to Sword Out]
+type = ChangeAnim
+triggerall = anim = stateno
+triggerall = (var(2)&64) != 0 ;Has Sword Already Out Before this Attack, so skip the first 4 animelems
+trigger1 = animelemno(0) < 4
+trigger1 = 1 || var(2) := var(2) - (var(2)&64) ;Remove Bit
+value = Anim
+elem = 4
+persistent = 0
+ignorehitpause = 1
+
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 2
+value = S12,1
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 7
+value = S0,8
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = animelem = 7
+anim = 1207
+id = 1207
+pos = 25,0
+postype = P1
+sprpriority = 4
+ownpal = 1
+removetime = -2
+persistent = 0
+facing = -1
+ignorehitpause = 1
+scale = 1,1
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 7
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 50 < 7, 7, fvar(11) * 50)), 2
+hitflag = MAF
+guardflag = M
+pausetime = 12,12
+guard.pausetime = 11,11
+sparkno = -1
+guard.sparkno = s7000
+sparkxy = -15,-30
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -0.5,-9
+guard.hittime = 18
+guard.velocity = -4
+air.velocity = -0.5,-9
+fall = 1
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+yaccel = 0.45
+ID = stateno
+
+
+
+[State 0, Hard Hit FX]
+type = Explod
+trigger1 = movehit
+trigger1 = numtarget
+anim = 7100
+pos = ceil(abs(pos x - target,pos x)),ceil(target,pos y-45)
+persistent = 0
+bindtime = 1
+removetime = -2
+ignorehitpause = 1
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = movehit 
+trigger1 = numtarget(stateno)
+value = 1110
+ctrl = 0
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+
+
+
+
+
+
+
+
+;----------------------------------------
+;EX Broad Strokes Followup
+[Statedef 1110]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno+((var(2)&16) != 0)
+velset = 0,0
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = 1
+add = 40, 30, -40
+time=1
+ignorehitpause = 1
+
+
+[State 0, EX Afterimage]
+type = AfterImage
+trigger1 = 1
+time = 20
+timegap= 1
+framegap= 4
+length= 6
+palbright = 40,30,-40
+palcontrast = 256,206,206
+trans = add1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, TP SND]
+type = PlaySnd
+trigger1 = anim = stateno+((var(2)&16) != 0) && animelem = 1
+value = S2302,0
+
+
+
+[State 0, PosSet]
+type = PosSet
+triggerall = anim = stateno+((var(2)&16) != 0)
+triggerall = numtarget(prevstateno)
+trigger1 = animelem = 3
+x = target(prevstateno),pos x
+y = -350-target(prevstateno),pos y
+
+
+[State 0, StateTypeSet]
+type = StateTypeSet
+triggerall = anim = stateno+((var(2)&16) != 0)
+trigger1 = animelem = 3
+statetype = A
+
+
+
+[State 0, VelSet]
+type = VelSet
+triggerall = anim = stateno+((var(2)&16) != 0)
+trigger1 = animelem = 3
+y = 18
+x = cond((var(2)&16) != 0,0.75,0)
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 2 && anim = stateno+((var(2)&16) != 0)+5
+value = S0,8
+
+
+
+[State 0, Slash Them]
+type = ChangeAnim
+triggerall = numtarget(prevstateno)
+trigger1 = anim = stateno+((var(2)&16) != 0) && animelemtime(3) >= 0
+trigger1 = abs(target,pos x - pos x) <= 50 && (target,pos y - pos y) <= 30
+value = anim+5
+persistent = 0
+
+
+[State 0, Fall]
+type = ChangeState
+trigger1 = anim = (stateno+((var(2)&16) != 0))+5 && !animtime
+value = 50
+ctrl = 1
+
+
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = anim = (stateno+((var(2)&16) != 0))+5
+y = 0
+persistent = 0
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = anim = (stateno+1+5) && animtime >= -18
+y = .41
+
+
+
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = anim = (stateno+((var(2)&16) != 0))+5 && animelemtime(2) = 0
+attr = A, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 37 < 7, 7, fvar(11) * 37)), 0
+hitflag = MAF
+guardflag = HA
+pausetime = 12,12
+guard.pausetime = 11,11
+sparkno = s7100
+guard.sparkno = s7000
+sparkxy = -15,-30
+hitsound   = s5, 10
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -3,10
+guard.hittime = 18
+guard.velocity = -4
+air.velocity = -3,10
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= 0,0
+givepower = 35,35
+envshake.ampl = 6
+envshake.time = 10
+envshake.freq = 75
+yaccel = 0.45
+ID = stateno
+
+[State 0, EnvColor]
+type = EnvColor
+trigger1 = movehit = 1
+value = 255,255,255
+ignorehitpause = 1
+under = 1
+persistent = 0
+
+
+[State 0, Ground Bounce]
+type = TargetState
+triggerall = (var(2)&8) = 0 ;Limiter
+trigger1 = movehit 
+trigger1 = numtarget(stateno)
+trigger1 = 1 || var(2) := var(2) + 8*((var(2)&8)=0)
+value = 1110000
+ID = stateno
+ignorehitpause = 1
+persistent = 0
+
+
+
+[State 0, Safety]
+type = ChangeState
+trigger1 = pos y >= 0 && vel y > 0
+value = 52
+ctrl = 1
+
+
+
+
+
+
+
+
+;---------------------------------------------------------------------------
+;P2 Falling 214PP
+[Statedef 1110000]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+sprpriority = -1
+velset = 0,0
+
+[State 3020, 2]
+type = changeanim2
+trigger1 = time <= 0 
+value = stateno
+
+[State 4005, vel Y]
+type = velset
+trigger1 = Time = 15
+y = gethitvar(yvel)
+x = gethitvar(xvel)*facing
+ignorehitpause = 1
+
+[State 3052, Land]
+type = changeanim2
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = stateno+5
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = anim = stateno+5 
+y = 0
+x = 0
+
+
+
+[State 0, Bounce]
+type = ChangeState
+trigger1 = anim = stateno+5 && !animtime
+value = stateno+5
+ctrl = 0 
+
+
+;---------------------------------------------------------------------------
+;P2 Bouncing 214PP
+[Statedef 1110005]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+anim = ifelse(selfanimexist(5937),5937,ifelse(selfanimexist(5052),5052,5030))
+ctrl = 0
+facep2 = 1
+
+[State 4005, vel]
+type = velset
+trigger1 = animelemtime(2)=0
+x = -2
+y = -8
+persistent = 0
+ 
+[State 9011, VelAdd]
+type = VelAdd
+trigger1 = Pos Y < 0
+y = 0.35
+
+ 
+[State 9011, ChangeState]
+type = SelfState
+trigger1 = (Pos Y >= 0) && (Vel Y > 0)
+value = 5100
+
+
+;----------------------------------------
+;Cross Slash Start
+[Statedef 1200]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+[State 0, Assign Button Strength, Xvel and Damage]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || var(16) := 2 || var(17) := 23
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || var(16) :=  3 || var(17) := 30
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || var(16) := 4 || var(17) := 41
+ignorehitpause = 1
+
+
+[State 0, Null]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || fvar(2) := 0 ;Keeps Proj Invul On
+trigger2 = anim = stateno+Var(15) && animelemno(0) >= 6
+trigger2 = 1 || fvar(2) := 1 ;Turns Proj Invul Off
+
+
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = time <= 0
+value = stateno+var(15)
+persistent = 0
+
+
+
+[State 0, VelSet]
+type = VelSet
+triggerall = anim = stateno+var(15)
+trigger1 = animelem = 2 
+x = 5+var(16)
+
+
+[State 10230, Dash Sound]
+type = PlaySnd
+trigger1 = anim = stateno+Var(15)
+value = 40,1
+persistent = 0
+
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = anim = stateno+var(15) && animelem = 2
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+persistent = 0
+ignorehitpause = 1
+scale = .8,.8
+
+
+[State 0, Heavy Dash FX]
+type = Explod
+trigger1 = anim = stateno+2 && animelem = 2
+Anim = 8050
+postype = P1
+pos = -10,-20
+scale = 1,.8
+bindtime = 15
+sprpriority = 2
+ownpal = 1
+removetime = -2
+removeongethit = 1
+
+
+
+[State 0, Swing Sound]
+type = PlaySnd
+trigger1 = anim = stateno+Var(15)
+trigger1 = animelem = 4
+value = 0,8
+
+[State 0, Proj Invul]
+type = NotHitBy
+trigger1 = animelemno(0) >= 2 && !fvar(2)
+value = SCA,NP,SP
+time = 1
+ignorehitpause = 1
+
+
+[State 0, Proj Invul]
+type = HitBy
+trigger1 = animelemno(0) >= 2 && !fvar(2)
+value = SCA,HP,AT,AA
+time = 1
+ignorehitpause = 1
+
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 5 && anim = stateno+var(15)
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * var(17) < 7, 7, fvar(11) * var(17))), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 12,26
+guard.pausetime = 11,11
+sparkno = s7052
+guard.sparkno = s7000
+sparkxy = -15,-50
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 16
+ground.hittime = 16
+ground.velocity = -5
+guard.hittime = 12
+guard.velocity = -4.5
+air.velocity = -3,-2
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+ID = stateno
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = anim = stateno+var(15)
+trigger1 = animelemtime(4) >= 0
+trigger2 = anim = stateno+5 
+x = cond(vel x > 0, vel x -.3,0)
+
+
+[State 0, PlayerPush]
+type = PlayerPush
+triggerall = numtarget(stateno)
+trigger1 = movehit 
+value = 0 
+ignorehitpause = 1
+
+
+[State 0, Width]
+type = Width
+triggerall = numtarget(stateno)
+trigger1 = movehit
+value = -13,-13
+ignorehitpause = 1
+
+
+
+
+
+[State 0, Stop]
+type = ChangeAnim
+triggerall = anim = stateno+var(15) && animelemno(0) >= 5
+trigger1 = vel x <= 0.5
+value = stateno+5
+persistent = 0
+
+
+[State 0, TargetBind]
+type = TargetBind
+triggerall = numtarget(stateno)
+trigger1 = movehit 
+time = 1
+pos = 30,0
+ID = stateno
+persistent = 0
+ignorehitpause = 1
+
+
+[State 0, Crossover]
+type = ChangeState
+triggerall = numtarget(stateno)
+trigger1 = movehit
+value = stateno+10
+ctrl = 0
+
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = stateno+5 && animelem = 2
+value = S12,1
+persistent = 0
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = stateno+5 && !animtime
+value = 11+(!NumExplod(90000001) && !NumExplod(90000002) && !NumExplod(90000003))
+ctrl = 1
+
+
+
+ 
+
+
+;----------------------------------------
+;Cross Slash 2nd Hit
+[Statedef 1210]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 11,0
+anim = stateno
+
+
+[State 0, Setup Damage and Hit Velocity]
+type = Null
+triggerall = time <= 0
+trigger1 = var(15) = 0 ;LP
+trigger1 = 1 || var(16) := 26 || fvar(14) := -5 || fvar(15) := -6 ;X and Y
+trigger2 = var(15) = 1 ;MP
+trigger2 = 1 || var(16) := 35 || fvar(14) := -2 || fvar(15) := -9 ;X and Y
+trigger3 = var(15) = 2 ;HP
+trigger3 = 1 || var(16) := 49 || fvar(14) := -0.5 || fvar(15) := -11 ;X and Y
+persistent = 0
+
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = numtarget(prevstateno) || numtarget(stateno)
+value = 0
+ignorehitpause = 1
+
+[State 0, Width]
+type = Width
+trigger1 = numtarget(prevstateno) || numtarget(stateno)
+value = -13,-13
+ignorehitpause = 1
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = anim = stateno && animelem = 5
+x = -vel x
+
+
+[State 0, SprPriority]
+type = SprPriority
+trigger1 = anim = stateno && animelem = 5 
+value = -3
+ignorehitpause = 1
+
+
+
+[State 0, VelMul]
+type = VelMul
+trigger1 = anim = stateno && numtarget(stateno)
+x = .8
+persistent = 0
+
+
+[State 10230, Dash Sound]
+type = PlaySnd
+trigger1 = anim = stateno
+value = 40,1
+persistent = 0
+
+
+[State 0, Swing Sound]
+type = PlaySnd
+trigger1 = anim = stateno
+trigger1 = animelem = 5
+value = 0,8
+
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = anim = stateno && animelem = 3
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+facing = -1
+removetime = -2
+persistent = 0
+ignorehitpause = 1
+scale = .8,.8
+
+
+[State 0, Heavy Dash FX]
+type = Explod
+trigger1 = anim = stateno && animelem = 3
+Anim = 8050
+postype = P1
+pos = -10,-20
+scale = 1,.8
+bindtime = 15
+facing = -1
+sprpriority = 2
+ownpal = 1
+removetime = -2
+removeongethit = 1
+
+
+
+[State 420, 3]
+type = HitDef
+trigger1 = AnimElem = 5 && anim = stateno
+attr = S, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * var(16) < 7, 7, fvar(11) * var(16))), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 10,10
+guard.pausetime = 9,9
+sparkno = s7051
+guard.sparkno = s7000
+sparkxy = -15,-50
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 16
+ground.hittime = 16
+ground.velocity = ceil(fvar(14)),ceil(fvar(15))
+guard.hittime = 12
+guard.velocity = -4.5
+air.velocity = ceil(fvar(14)),ceil(fvar(15))
+air.fall = 1
+fall.recover = 0
+fall = 1
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+envshake.ampl = 4
+envshake.freq = 40
+envshake.time = 7
+p1sprpriority = -3
+ID = stateno
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = anim = prevstateno+5 
+x = cond(vel x < 0, vel x + .9,0)
+
+
+
+[State 0, Stop]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = prevstateno+5
+persistent = 0
+
+
+[State 0, Stop]
+type = PlaySnd
+trigger1 = anim = prevstateno+5
+value = S5,8
+persistent = 0
+
+[State 0, Stop FX]
+type = Explod
+trigger1 = anim = prevstateno+5
+anim = 1216
+ID =  1216
+pos = 0,0
+postype = p1  ;p2,front,back,left,right
+facing = 1
+persistent = 0
+
+[State 0, Sword Put Away]
+type = PlaySnd
+trigger1 = anim = prevstateno+5 && animelem = 2
+value = S12,1
+persistent = 0
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,AP
+time = 1
+ignorehitpause = 1
+
+
+[State 0, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AA,AT
+time = 1
+ignorehitpause = 1
+
+
+
+
+
+[State 0, Leave]
+type = ChangeState
+trigger1 = anim = prevstateno+5 && !animtime
+value = 11+(!NumExplod(90000001) && !NumExplod(90000002) && !NumExplod(90000003))
+ctrl = 1
+
+
+
+
+;Cross Slash EX
+[Statedef 1250]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 0,0
+poweradd = -500
+anim = stateno
+
+
+[State 0, EX SND]
+type = playsnd
+trigger1 = time <= 0
+value = 7,0
+channel = 0
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = 1
+add = 40, 30, -40
+time=1
+ignorehitpause = 1
+
+
+[State 0, EX Afterimage]
+type = AfterImage
+trigger1 = 1
+time = 20
+timegap= 1
+framegap= 4
+length= 6
+palbright = 40,30,-40
+palcontrast = 256,206,206
+trans = add1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, Skip Straight to Sword Out]
+type = ChangeAnim
+triggerall = anim = stateno
+triggerall = (var(2)&64) != 0 ;Has Sword Already Out Before this Attack, so skip the first 4 animelems
+trigger1 = animelemno(0) < 2
+trigger1 = 1 || var(2) := var(2) - (var(2)&64) ;Remove Bit
+value = Anim
+elem = 2
+persistent = 0
+ignorehitpause = 1
+
+
+[State 0, Swing Sound]
+type = PlaySnd
+trigger1 = anim = stateno
+trigger1 = animelem = 5 || animelem = 9
+value = 0,cond(animelemno(0) = 9,8,7)
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = anim = stateno
+trigger1 = animelem = 5 || animelem = 9
+anim = 1206
+id = 1206
+pos = cond(animelemno(0) = 9,20,-20),0
+postype = P1
+sprpriority = 3
+ownpal = 1
+facing = cond(animelemno(0) = 9,-1,1)
+removetime = -2
+ignorehitpause = 1
+scale = cond(animelemno(0) = 9,.8,.6),cond(animelemno(0) = 9,.8,.6)
+
+
+
+[State 0, Slow Sword Projectile]
+type = Helper
+triggerall = !Numhelper(stateno+5)
+trigger1 = anim = stateno && animelemtime(10) = 2 
+stateno = stateno+5
+ID = stateno+5
+postype = P1
+name = "Cross Slash EX Helper"
+pos = 0,0
+ownpal = 0
+persistent = 0
+
+[State 0, Put Away Sword]
+type = PlaySnd
+trigger1 = anim = stateno
+trigger1 = animelem = 14
+value = S12,1
+persistent = 0
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+
+
+
+;Cross Slash Projectile
+[Statedef 1255]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 0,0
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+
+[State 0, Projectile]
+type = Projectile
+trigger1 = (P2BodyDist X = [-90,90]) && (P2BodyDist Y = [-90,90])
+ProjID = 93999999999
+projanim = 1
+projremovetime = 2
+offset = -400,0
+postype = p1
+attr = S,SP        ;change this to whatever your projectile is set
+ignorehitpause = 1
+guardflag = MA
+guard.dist = 1999
+projedgebound = 1600
+projstagebound = 1600
+
+[State 0, Setup]
+type = Null
+triggerall = !prevstateno
+trigger1 = 1 || var(1) := 2 ;Hitcount/Armor Hits
+trigger1 = 1 || var(2) := 0 ;Hitcount Var for counting
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, Anim Setup]
+type = ChangeAnim
+trigger1 = !prevstateno
+trigger1 = anim != stateno
+value = stateno
+
+
+
+[State 0, Add to Armor Hits]
+type = Null
+trigger1 = prevstateno 
+trigger1 = 1 || var(2) := var(2)+1
+persistent = 0
+ignorehitpause = 1
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,AA,AT
+time = 1
+
+[State 0, HitBy]
+type = HitBy
+trigger1 = 1
+value = SCA,AP
+time = 1
+
+[State 0, HitOverride]
+type = HitOverride
+trigger1 = 1
+attr = SCA,AP
+stateno = stateno
+time = 1
+
+
+
+[State 0, BindToRoot]
+type = BindToRoot
+trigger1 = !prevstateno
+pos = 20,-10
+time = 1
+persistent = 0
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = !var(0)
+x = 0.5
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !var(0)
+value = S1255,0
+persistent = 0
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !var(0)
+value = S10,0
+volumescale = 10
+persistent = 0
+
+
+[State 0, Scale DMG]
+type = Null
+trigger1 = Movehit = 1
+trigger1 = 1 || root,cond(1,fvar(13) := fvar(13) + 3,0) ;Scales Damage 
+
+
+
+[State 1315, Hit]
+type=hitdef
+trigger1= var(0)%4 = 0
+priority=4,Hit
+attr = S,SP
+damage = ceil(cond(root,fvar(11) * 20 < 7, 7, (root,fvar(11)) * 20)), 1
+animtype = Hard
+hitflag = MAF
+guardflag=MA
+pausetime= 4,11
+sparkno = S7030
+guard.sparkno = S7000
+sparkxy = -10,-40
+hitsound  = S999,0
+guardsound = s6,0
+ground.type=High
+ground.slidetime=18
+ground.hittime=18
+guard.hittime = 13
+ground.velocity=-2,0
+ground.cornerpush.veloff=0
+air.velocity=-2,-2
+getpower= 0,0
+givepower = 35,35
+envshake.time=7
+envshake.freq=60
+envshake.ampl=4
+air.fall=1
+yaccel=.5
+
+
+[State 0, Momentum]
+type = VelAdd
+trigger1 = var(0) >= 60
+x = .35
+
+
+
+
+[State 0, Time]
+type = Null
+trigger1 = 1 || var(0) := var(0)+1 
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = movecontact
+trigger2 = var(2) >= var(1)
+value = cond(var(2) >= var(1),stateno+1,stateno)
+ctrl = 0
+ignorehitpause = 0
+
+
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = frontedgedist <= -20
+
+
+
+
+
+
+
+;Cross Slash Projectile Fade
+[Statedef 1256]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime
+
+
+
+;Flip
+[Statedef 1400]
+type = U
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+[State 0, Check If Flip Done From Ground]
+type = StateTypeSet
+trigger1 = statetype != A
+trigger1 = 1 || var(2) := (var(2)|256) ;Flip Done From Ground
+statetype = A
+persistent = 0
+ignorehitpause = 1
+
+
+
+
+[State 0, Assign Button Strength]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000230) || numexplod(90000235) ;LK
+trigger1 = 1 || var(15) := 0 || var(16) := -1 
+trigger2 = numexplod(90000240) || numexplod(90000245) ;MK
+trigger2 = 1 || var(15) := 1 || var(16) := 0 
+trigger3 = numexplod(90000250) || numexplod(90000255) ;HK
+trigger3 = 1 || var(15) := 2 || var(16) := 2
+ignorehitpause = 1
+
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = time <= 0 
+y = -8.5
+x = var(16)
+
+
+[State 0, AfterImage]
+type = AfterImage
+trigger1 = time <= 0
+time= -1
+timegap= 1
+framegap= 2
+length= 8
+palbright= 0,0,0
+paladd= 0,0,0
+palmul= .9,.9,.9
+palcontrast= 120,120,120
+palpostbright= 0,0,0
+trans = add1
+persistent = 0
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = time <= 0 
+value = S1000,2
+persistent = 0
+
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = time > 0
+y = .57
+
+
+
+[State 0, Followup]
+type = ChangeState
+triggerall = (var(2)&256) = 0 ;Done From Air
+triggerall = anim = stateno && time >= 5
+trigger1 = numexplod(90000200) || numexplod(90000205) || numexplod(90000210) || numexplod(90000215) || numexplod(90000220) || numexplod(90000225)
+value = stateno+5
+ctrl = 0
+
+
+;Air Dash Back
+[State -1, Back]
+type = ChangeState
+value = 115
+triggerall = time >= 5
+triggerall = (var(2)&256) != 0 ;Done From Ground
+triggerall = !AILevel
+trigger1 = (ifElse(Facing = 1, NumExplod(90001064),NumExplod(90001016)) || ifElse(Facing = 1, NumExplod(90001084),NumExplod(90001036))) || (ifElse(Facing = 1, NumExplod(90000024),NumExplod(90000026)) && (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2))
+ 
+
+;Air Dash Forward
+[State -1, Fwd]
+type = ChangeState
+value = 110
+triggerall = time >= 20
+triggerall = (var(2)&256) != 0 ;Done From Ground
+triggerall = !AILevel
+trigger1 = (ifElse(Facing = 1, NumExplod(90001016),NumExplod(90001064)) || ifElse(Facing = 1, NumExplod(90001036),NumExplod(90001084))) || (((ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2)) && !NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023) && !NumExplod(90000027) && !NumExplod(90000028) && !NumExplod(90000029) && (ifElse(Facing = 1, !NumExplod(90000024),!NumExplod(90000026))))
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = pos y >= 0 && vel y > 0
+value = 52
+ctrl = 1
+
+
+
+;Flip Land Recovery
+[Statedef 1401]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+
+[State 0, Landing Sound]
+type = PlaySnd
+trigger1 = time <= 0
+value = 40, 0
+
+[state 0, Land FX]
+type = helper
+trigger1 = time <= 0
+name = "LandFX"
+StateNo = 17100
+id = 17100
+postype = P1
+ownpal = 1
+keyctrl = 0
+supermovetime = 99999
+pausemovetime = 99999
+
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = 1 
+y = 0
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+
+
+;Flip Followup
+[Statedef 1405]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+
+
+[State 0, Turn]
+type = Turn
+trigger1 = time <= 0 
+trigger1 = p2dist x <= -12 
+persistent = 0
+
+[State 0, Assign Button Strength and Velocity]
+type = Null
+triggerall = time <= 0
+trigger1 = numexplod(90000200) || numexplod(90000205) ;LP
+trigger1 = 1 || var(15) := 0 || fvar(14) := 5.2 || fvar(15) := -3 || var(16) := 15
+trigger2 = numexplod(90000210) || numexplod(90000215) ;MP
+trigger2 = 1 || var(15) := 1 || fvar(14) := 4.5 || fvar(15) := -5 || var(16) := 22 
+trigger3 = numexplod(90000220) || numexplod(90000225) ;HP
+trigger3 = 1 || var(15) := 2 || fvar(14) := 10 || fvar(15) := -7 || var(16) := -1
+;trigger3 = 1 || fvar(2) := enemynear,pos x || fvar(3) := enemynear,pos y ;Track Enemies Position at Time of Move being Used
+ignorehitpause = 1
+
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = time <= 0
+x = fvar(14)
+y = fvar(15)
+persistent = 0
+
+
+
+
+[State 0, VelSet]
+type = VelSet
+triggerall = var(15) = 2
+trigger1 = abs(pos x - enemynear,pos x) <= 40
+;trigger1 = abs(pos x - fvar(2)) <= 40
+x = 0
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = time > 0 
+y = .51
+
+
+[State 0, Sparkle FX]
+type = Explod
+trigger1 = !Numexplod(stateno+1)
+anim = stateno+1
+ID = stateno+1
+postype = P1
+pos = -7,-111
+sprpriority = 4
+bindtime = 1
+removetime = -2
+persistent = 0
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = time <= 0
+value = S1000,0
+persistent = 0
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = time <= 0
+value = S1000,1
+persistent = 0
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = pos y >= 0 && vel y > 0 
+value = stateno-4
+ctrl = 0
+
+
+
+
+[State 0, Slash P2]
+type = ChangeState
+triggerall = time >= 10
+trigger1 = var(15) < 2
+trigger1 = time >= var(16) || pos y >= -20 && vel y > 0
+trigger2 = var(15) = 2
+trigger2 = abs(pos x - enemynear,pos x) <= 40 && abs(enemynear,pos y - pos y) <= 30 || pos y >= -20 && vel y > 0
+;trigger2 = abs(pos x - fvar(2)) <= 40 && abs(fvar(3) - pos y) <= 30 
+value = 1410
+ctrl = 0
+
+
+
+;Flip Followup Slash Attempt
+[Statedef 1410]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+velset = (vel x*.2),0
+
+
+[State 0, Setup Damage, Blockstun, and Block Hitpause]
+type = Null
+triggerall = time <= 0
+trigger1 = var(15) = 0 ;LP
+trigger1 = 1 || var(16) := 19 || fvar(14) := 12 || fvar(15) := 11
+trigger2 = var(15) = 1 ;MP
+trigger2 = 1 || var(16) := 25 || fvar(14) := 20 || fvar(15) := 11
+trigger3 = var(15) = 2 ;HP
+trigger3 = 1 || var(16) := 30 || fvar(14) := 30 || fvar(15) := 17
+persistent = 0
+
+
+[State 0, Decide Anim]
+type = ChangeAnim
+trigger1 = time <= 0 
+value = stateno+var(15)
+persistent = 0
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = anim = stateno+var(15) && animelem = 1
+value = S0,8
+persistent = 0
+
+
+[State 420, 3]
+type = HitDef
+triggerall = anim = stateno+var(15)
+trigger1 = AnimElem = 1
+attr = A, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * var(16) < 7, 7, fvar(11) * var(16))), 1
+hitflag = MAF
+guardflag = HA
+pausetime = 12,20
+guard.pausetime = ceil(fvar(15))-5,ceil(fvar(15))
+sparkno = s7057
+guard.sparkno = s7000
+sparkxy = -15,-70
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 24+ceil(fvar(14))
+ground.hittime = 24+ceil(fvar(14))
+ground.velocity = -5
+guard.hittime = ceil(fvar(14))
+guard.velocity = -4.5
+air.velocity = -3,-2
+fall = 1
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+ID = stateno
+
+
+[State 0, EnvShake]
+type = EnvShake
+triggerall = var(15) = 2 ;HP
+trigger1 = moveguarded
+ampl = 4
+freq = 55
+time = 7
+persistent = 0
+ignorehitpause = 1
+
+
+
+[State 0, TargetBind]
+type = TargetBind
+trigger1 = numtarget(stateno)
+trigger1 = movehit
+time = 1
+pos = 60,0
+ID = stateno
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, BindToTarget]
+type = Posset
+trigger1 = numtarget(stateno)
+trigger1 = moveguarded
+trigger1 = target(stateno),statetype != A
+y = target(stateno),pos y - 20
+ignorehitpause = 1
+persistent = 0
+
+
+
+
+[State 0, Continue]
+type = ChangeState
+triggerall = anim = stateno+var(15)
+trigger1 = movehit && animelemtime(2) >= 0
+value = stateno+5
+
+
+
+[State 0, ChangeState]
+type = ChangeAnim
+trigger1 = anim = stateno+var(15) && !animtime
+value = 44
+persistent = 0
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = anim = 44
+y = .8
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = 44 && pos y >= 0 && vel y > 0
+value = stateno-9
+
+
+
+
+
+;Flip On Hit Slashes
+[Statedef 1415]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = vel x,0
+
+
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = 1
+x = 0
+
+
+[State 0, Width]
+type = Width
+trigger1 = 1
+value = 30,30
+ignorehitpause = 1
+
+
+
+[State 0, Set Slash Anim]
+type = Null
+trigger1 = animelemno(0) = 1
+trigger1 = 1 || var(17) := 7057
+trigger2 = animelemno(0) = 3
+trigger2 = 1 || var(17) := 7055
+trigger3 = animelemno(0) = 5
+trigger3 = 1 || var(17) := 7058
+
+
+[State 0, Slashes]
+type = PlaySnd
+trigger1 = anim = stateno 
+trigger1 = animelemtime(1) = 0 || animelemtime(3) = 0 || animelemtime(5) = 0
+value = S0,7
+
+
+[State 0, Whoosh]
+type = PlaySnd
+trigger1 = anim = stateno 
+trigger1 = animelemtime(11) = 0
+value = S0,4
+
+
+[State 0, Setup and Start EXing the Move]
+type = Null
+triggerall = power >= 500
+triggerall = anim = stateno && animelemno(0) >= 6 && animelemno(0) < 13
+triggerall = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2)
+trigger1 = 1 || var(15) := 3
+persistent = 0
+
+[State 0, EX SND]
+type = playsnd
+trigger1 = var(15) >= 3
+value = 7,0
+persistent = 0
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = var(15) >= 3
+add = 40, 30, -40
+time=1
+ignorehitpause = 1
+
+
+[State 0, EX Afterimage]
+type = AfterImage
+trigger1 = var(15) >= 3
+time = 20
+timegap= 1
+framegap= 4
+length= 6
+palbright = 40,30,-40
+palcontrast = 256,206,206
+trans = add1
+ignorehitpause = 1
+persistent = 0
+
+[State 0, EX Poweradd]
+type = PowerAdd
+trigger1 = var(15) >= 3
+value = -500
+persistent = 0
+
+
+
+[State 420, First Hits]
+type = HitDef
+trigger1 = AnimElemtime(animelemno(0)) = 0 
+attr = A, SA
+priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * var(16) < 7, 7, fvar(11) * var(16))), 1
+hitflag = MAF
+guardflag = MA
+pausetime = 4,cond(animelemno(0) = 5,45,35)
+guard.pausetime = 10,10
+sparkno = svar(17)
+guard.sparkno = s7000
+sparkxy = -15,-35
+hitsound   = s5, 9
+guardsound = S6,0
+animtype = Hard
+ground.type = High
+air.type = Low
+ground.slidetime = 19
+ground.hittime = 19
+ground.velocity = -5
+guard.hittime = 12
+guard.velocity = -4.5
+air.velocity = -3,-2
+fall = 1
+air.fall = 1
+fall.recover = 0
+air.animtype = back
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = 35,35
+yaccel = 0.45
+
+
+
+[State 0, Blast FX]
+type = Helper
+trigger1 = animelemtime(13) = 0
+name = "Shining Slash Blast FX"
+postype = P1
+pos = 0,0
+size.height = var(15) ;Allows Helper to check roots button strength
+size.proj.doscale = (var(2)&128) ;Limiter for the EX Version 
+ownpal = 1
+stateno = stateno+1
+ID = stateno+1
+persistent = 0
+
+
+[State 0, Fall]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = 44
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = anim = 44 
+y = .7
+
+[State 0, CtrlSet]
+type = CtrlSet
+trigger1 = anim = 44 && !ctrl
+value = 1
+
+[State 0, Fall]
+type = ChangeState
+trigger1 = pos y >= 0 && vel y >0 && anim = 44
+value = 52
+ctrl = 1
+
+
+
+;Flip Slash Finish Blast FX
+[Statedef 1416]
+type = A
+movetype = A
+physics = N
+ctrl = 0
+anim = stateno
+velset = 0,0
+sprpriority = 5
+
+[State 0, Projectile]
+type = Projectile
+trigger1 = (P2BodyDist X = [-90,90]) && (P2BodyDist Y = [-90,90])
+ProjID = 93999999999
+projanim = 1
+projremovetime = 2
+offset = -400,0
+postype = p1
+attr = S,SP        ;change this to whatever your projectile is set
+ignorehitpause = 1
+guardflag = MA
+guard.dist = 1999
+projedgebound = 1600
+projstagebound = 1600
+
+
+
+[State 0, Setup]
+type = Null
+trigger1 = time <= 0 
+trigger1 = 1 || var(0) := root,stateno
+trigger1 = 1 || var(1) := const(size.height) ;Roots Button Strength
+trigger1 = 1 || var(3) := const(size.proj.doscale) ;Limiter on or off (For EX)
+persistent = 0
+
+
+[State 0, Damage Setup]
+type = Null
+triggerall = time <= 0
+trigger1 =  var(1) = 0 ;LP
+trigger1 = 1 || var(2) := 19
+trigger2 =  var(1) = 1 ;MP
+trigger2 = 1 || var(2) := 26
+trigger3 =  var(1) = 2 ;HP
+trigger3 = 1 || var(2) := 34
+trigger4 = var(1) = 3 ;EX
+trigger4 = 1 || var(2) := 48
+persistent = 0
+
+
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
+
+
+[State 0, BindToRoot]
+type = BindToRoot
+trigger1 = root,stateno = var(0)
+pos = 61,-68
+time = 1
+ignorehitpause = 1
+
+
+[State 0, Goes SND]
+type = PlaySnd
+trigger1 = !time 
+value = S1000,3
+persistent = 0
+
+
+
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+
+[State 0, Scale DMG]
+type = Null
+trigger1 = Movehit = 1
+trigger1 = 1 || root,cond(1,fvar(13) := fvar(13) + 1,0) ;Scales Damage 
+
+[State 1315, Hit]
+type=hitdef
+trigger1= animelem = 2
+priority=4,Hit
+attr = A,SP
+damage = ceil(cond(root,fvar(11) * var(2) < 7, 7, (root,fvar(11)) * var(2))), 1
+animtype = Hard
+hitflag = MAF
+guardflag=MA
+pausetime= 6,10
+sparkno = S7030
+guard.sparkno = S7000
+sparkxy = -10,-5
+hitsound  = S999,0
+guardsound = s6,0
+ground.type=High
+ground.slidetime=16
+ground.hittime=16
+guard.hittime = 12
+ground.velocity=-5,-4
+ground.cornerpush.veloff=0
+air.velocity=-5,-3
+getpower= ifelse(p2movetype=H,50,220), 35
+givepower = cond(var(1) >= 3,0,35),cond(var(1) >= 3,0,35)
+envshake.time=7
+envshake.freq=65
+envshake.ampl=5
+guard.cornerpush.veloff = 0
+air.fall=1
+fall = 1
+fall.recover = 0
+yaccel=.5
+p1sprpriority = 5
+ID = stateno
+
+
+[State 0, Wall Bounce]
+type = TargetState
+triggerall = !var(3)
+triggerall = var(1) >= 3 ;EX Version
+trigger1 = movehit = 1
+trigger1 = numtarget
+trigger1 = !(target, ishelper)
+trigger1 = 1 || root,cond(1,var(2) := (var(2)|128),0) ;Sets Limiter Bit
+value = 1417
+ID = stateno
+ignorehitpause = 1
+persistent = 0
+
+
+[State 0, P2 Hit Wall Spark (front)]
+type= Explod
+triggerall = NumTarget
+triggerall = !Target,IsHelper
+trigger1= Target, StateNo = stateno+3
+ID= 8402
+anim = 8402
+pos = floor(abs(pos x - target,pos x)+20*floor(target,const(size.xscale))),ceil(-(pos y - target,pos y)-50*ceil(target,const(size.yscale)))
+postype= p1
+removetime =-2
+sprpriority = 3
+ignorehitpause = 1
+facing=-1
+persistent = 0
+
+
+
+[State 0, P2 Hit Wall Spark (back)]
+type= Explod
+triggerall = NumTarget
+triggerall = !Target,IsHelper
+trigger1= Target, StateNo = stateno+3
+ID= 8402
+anim = 8403
+pos = floor(abs(pos x - target,pos x)+20*floor(target,const(size.xscale))),ceil(-(pos y - target,pos y)-50*ceil(target,const(size.yscale)))
+postype= p1
+removetime =-2
+sprpriority = -3
+ignorehitpause = 1
+facing=-1
+persistent = 0
+
+
+[State 0, Wall Hit]
+type = PlaySnd
+triggerall = NumTarget
+triggerall = !Target,IsHelper
+trigger1= Target, StateNo = stateno+3
+value = s15000,2
+persistent = 0
+
+[State 0, DestroySelf]
+type = DestroySelf
+trigger1 = !animtime && p2movetype != H && !numtarget
+
+;------------------
+; P2 EX Slashes Ender Shake
+[Statedef 1417]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+[State 0, Anim] 
+type = ChangeAnim2
+trigger1 = 1
+value = stateno
+
+[State 0, State]
+type = ChangeState
+trigger1 = HitShakeOver = 1
+value = stateno+1
+
+;------------------
+;P2 EX Slashes Ender Fly
+[Statedef 1418]
+type = A
+movetype = H
+physics = N
+
+[State 1056, Velocity]
+type = Velset
+trigger1 = Time = 0
+x = -10
+y = -4
+
+[State 1056, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .45
+
+[State 1056, No scroll]
+type = ScreenBound
+triggerall = Pos y < -15
+trigger1 = BackEdgeBodyDist < 65
+trigger2 = FrontEdgeBodyDist < 65
+value = 1
+movecamera = 0,1
+
+[State 1056, Hit wall]
+type = ChangeState
+triggerall = Pos y < -15
+trigger1 = BackEdgeBodyDist <= 20
+trigger2 = FrontEdgeBodyDist <= 20
+value = stateno+1
+
+[State 1056, Hit ground]
+type = SelfState
+trigger1 = (Vel y > 0) && (Pos y >= 0)
+value = 5100
+
+
+;P2 EX Slashes Ender Wall Bounce
+[Statedef 1419]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+
+
+
+[State 0, Anim] 
+type = ChangeAnim2
+trigger1 = !time
+value = stateno
+
+
+[State 1056, No scroll]
+type = ScreenBound
+triggerall = anim = stateno
+triggerall = Pos y < -15
+trigger1 = BackEdgeBodyDist < 65
+trigger2 = FrontEdgeBodyDist < 65
+value = 1
+movecamera = 0,1
+
+[State 0, Flip KO]
+type = ChangeAnim
+trigger1 = anim = stateno && !animtime
+value = cond(selfanimexist(5052),5052,5030)
+
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = anim = cond(selfanimexist(5052),5052,5030)
+x = 3
+y = -12
+persistent = 0
+
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = anim = cond(selfanimexist(5052),5052,5030)
+y = .41
+
+
+;[State 0, VelMul]
+;type = VelMul
+;trigger1 = anim = cond(selfanimexist(5052),5052,5030)
+;x = .94
+
+
+
+[State 0, Fall]
+type = SelfState
+trigger1 = pos y >= 0 && vel y > 0
+value = 5100
+
+

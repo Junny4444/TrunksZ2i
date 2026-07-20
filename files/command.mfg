@@ -1,0 +1,1340 @@
+
+[Remap]
+x = x
+y = y
+z = z
+a = a
+b = b
+c = c
+s = s
+
+;-| Default Values |-------------------------------------------------------
+[Defaults]
+; Default value for the "time" parameter of a Command. Minimum 1.
+command.time = 15
+
+; Default value for the "buffer.time" parameter of a Command. Minimum 1,
+; maximum 30.
+command.buffer.time = 1
+
+;====================<SINGLE BUTTON>====================
+
+[Command]
+name = "a"
+command = a
+time = 1
+
+[Command]
+name = "b"
+command = b
+time = 1
+
+[Command]
+name = "c"
+command = c
+time = 1
+
+[Command]
+name = "x"
+command = x
+time = 1
+
+[Command]
+name = "y"
+command = y
+time = 1
+
+[Command]
+name = "z"
+command = z
+time = 1
+
+[Command]
+name = "start"
+command = s
+time = 1
+
+[Command]
+name = "s"
+command = s
+time = 1
+
+;==================<HOLD DIRECTION>==================
+
+[Command]
+name = "holdfwd"
+command=/$F
+time=1
+
+[Command]
+name = "holdback"
+command = /$B
+time = 1
+
+[Command]
+name = "holdup"
+command = /$U
+time=1
+
+[Command]
+name = "holddown"
+command = /$D
+time = 1
+
+
+;====================<HOLD BUTTON>====================
+
+[Command]
+name = "holda"
+command = /a
+time = 1
+
+[Command]
+name = "holdb"
+command = /b
+time = 1
+
+[Command]
+name = "holdc"
+command = /c
+time = 1
+
+[Command]
+name = "holdx"
+command = /x
+time = 1
+
+[Command]
+name = "holdy"
+command = /y
+time = 1
+
+[Command]
+name = "holdz"
+command = /z
+time = 1
+
+[Command]
+name = "holdstart"
+command = /s
+time = 1
+
+
+
+;====================<DIRECTION>====================
+
+[Command]
+name = "fwd"
+command = F
+time = 1
+
+[Command]
+name = "back"
+command = B
+time = 1
+
+[Command]
+name = "up"
+command = U
+time = 1
+
+[Command]
+name = "down"
+command = D
+time = 1
+
+[Command]
+name = "dfwd"
+command = DF
+time = 1
+
+[Command]
+name = "dback"
+command = DB
+time = 1
+
+[Command]
+name = "ufwd"
+command = UF
+time = 1
+
+[Command]
+name = "uback"
+command = UB
+time = 1
+
+
+
+;====================<RELEASE DIR>====================
+
+[Command]
+name = "rlsfwd"
+command = ~$F
+time = 1
+
+[Command]
+name = "rlsback"
+command = ~$B
+time = 1
+
+[Command]
+name = "rlsup"
+command = ~$U
+time = 1
+
+[Command]
+name = "rlsdown"
+command = ~$D
+time = 1
+
+
+
+;====================<RELEASE BUTTON>====================
+
+[Command]
+name = "rlsx"
+command = ~x
+time = 1
+
+[Command]
+name = "rlsy"
+command = ~y
+time = 1
+
+[Command]
+name = "rlsz"
+command = ~z
+time = 1
+
+[Command]
+name = "rlsa"
+command = ~a
+time = 1
+
+[Command]
+name = "rlsb"
+command = ~b
+time = 1
+
+[Command]
+name = "rlsc"
+command = ~c
+time = 1
+
+
+
+;====================<OTHER>====================
+
+[Command]
+name = "highjump"
+command = $D, $U
+time = 15
+
+
+
+;====================<DOUBLE TAP>====================
+
+[Command]
+name = "FF"
+command = F, F
+time = 10
+
+[Command]
+name = "BB"
+command = B, B
+time = 10
+
+
+
+;====================<2/3 BUTTON COMBINATION>==================== 
+
+[Command]
+name = "recovery"
+command = /x
+time = 1
+
+[Command]
+name = "recovery"
+command = /y
+time = 1
+
+[Command]
+name = "recovery"
+command = /z
+time = 1
+
+[Command]
+name = "recovery"
+command = /a
+time = 1
+
+[Command]
+name = "recovery"
+command = /b
+time = 1
+
+[Command]
+name = "recovery"
+command = /c
+time = 1
+
+
+[Command]
+name = "pp"
+command = x+y
+time = 1
+
+[Command]
+name = "pp"
+command = x+z
+time = 1
+
+[Command]
+name = "pp"
+command = y+z
+time = 1
+
+
+[Command]
+name = "kk"
+command = a+b
+time = 1
+
+[Command]
+name = "kk"
+command = a+c
+time = 1
+
+[Command]
+name = "kk"
+command = b+c
+time = 1
+
+
+[Command]
+name = "a+x"
+command = a+x
+time=1
+
+[Command]
+name = "b+y"
+command = b+y
+time = 1
+
+[Command]
+name = "c+z"
+command = c+z
+time = 1
+
+
+[Command]
+name = "a+b"
+command = a+b
+time = 1
+
+[Command]
+name = "a+c"
+command = a+c
+time = 1
+
+[Command]
+name = "b+c"
+command = b+c
+time = 1
+
+;==============================================================================================
+;========================================<-1 STATES>===========================================
+;==============================================================================================
+[StateDef -1]
+
+;==============================================================================================
+;==============================================================================================
+;================================<EXPLODsive Buffering System>=================================
+;====================================<by JustMorphPointman>====================================
+;==============================================================================================
+;==============================================================================================
+
+;This is an explod-based buffering system, designed to overcome several different errors and bugs
+;related to MUGEN's default method of processing commands, as well as offering creators more control
+;over how the commands of their character should work. It is designed to be easy to use, understand,
+;and install. For more information, including instructions on how to add this to a character, as
+;well as how to customize it and add new commands, please visit http://mugenguild.com/forum/msg.2366951
+
+;==============================================================================================
+;========================<QUICK REFERENCE GUIDE TO THE EXPLOD ID #'s>==========================
+;==============================================================================================
+
+;BASIC DIRECTIONAL INPUTS (these are primarily used to detect directional releases, but also can
+;be used outside of the Buffering system code block to detect when a specific direction is currently
+;being input or held down)
+
+;Down:										90000002
+;Down-right:									90000003
+;Right:										90000006
+;Up-right:									90000009
+;Up:										90000008
+;Up-left:									90000007
+;Left:										90000004
+;Down-left:									90000001
+
+
+;BUTTON PRESS
+;x:										90000200
+;y:										90000210
+;z:										90000220
+;a:										90000230
+;b:										90000240
+;c:										90000250
+;start:										90000195
+
+
+;BUTTON RELEASE
+;x:										90000205
+;y:										90000215
+;z:										90000225
+;a:										90000235
+;b:										90000245
+;c:										90000255
+;start:										90000196
+
+
+;SYSTEM MOTIONS
+;Down (3 ticks):				(D with a 3 tick buffer)	90000012
+;Down-right (3 ticks):				(DR with a 3 tick buffer)	90000013
+;Right (3 ticks):				(R with a 3 tick buffer)	90000016
+;Up-right (3 ticks):				(UR with a 3 tick buffer)	90000019
+;Up (3 ticks):					(U with a 3 tick buffer)	90000018
+;Up-left (3 ticks):				(UL with a 3 tick buffer)	90000017
+;Left (3 ticks):				(L with a 3 tick buffer)	90000014
+;Down-left (3 ticks):				(DL with a 3 tick buffer)	90000011
+
+;Down (3 ticks + HitPause):			(D w/ 3 tick buffer + HitPause)	90000022
+;Down-right (3 ticks + HitPause):		(DR w/ 3 tick buffer + HitPause)90000023
+;Right (3 ticks + HitPause):			(R w/ 3 tick buffer + HitPause)	90000026
+;Up-right (3 ticks + HitPause):			(UR w/ 3 tick buffer + HitPause)90000029
+;Up (3 ticks + HitPause):			(U w/ 3 tick buffer + HitPause)	90000028
+;Up-left (3 ticks + HitPause):			(UL w/ 3 tick buffer + HitPause)90000027
+;Left (3 ticks + HitPause):			(L w/ 3 tick buffer + HitPause)	90000024
+;Down-left (3 ticks + HitPause):		(DL w/ 3 tick buffer + HitPause)90000021
+
+;R, R:						(F, F)				90001016
+;L, L:						(B, B)				90001064
+;D, U:						(D, U)				90000408
+;U, U:						(U, U)				90000518
+;D, D:						(D, D)				90000562
+;R, DR, D					(F, DF, D)			90007502
+;L, DL, D					(B, DB, D)			90007552
+
+
+;SPECIAL MOTIONS
+;D, DR, R:					(QCF)				90010006
+;D, DL, L:					(QCB)				90010104
+;R, D, DR:					(F, D, DF)			90010203
+;L, D, DL:					(B, D, DB)			90010301
+;L, DL, D, DR, R:				(HCF)				90010406
+;R, DR, D, DL, L:				(HCB)				90010504
+;(charge) L, R:					([charge] B, F)			90010606
+;(charge) R, L:					([charge] F, B)			90010704
+;(charge) D, U:					([charge] D, U)			90010808
+;L, D, R, U:					(360)				90011008
+;L, U, R, D:					(360)				90011102
+;D, R, U, L:					(360)				90011204
+;D, L, U, R:					(360)				90011306
+;R, D, L, U:					(360)				90011408
+;R, U, L, D:					(360)				90011502
+;U, R, D, L:					(360)				90011604
+;U, L, D, R:					(360)				90011706
+;R, D, L, R:					(HCB, F)			90012016
+;L, D, R, L:					(HCF, B)			90012114
+;R, L, R:					(F, B, F)			90012216
+;L, R, L:					(B, F, B)			90012314
+;D, DR, R, UR:					(QCF, UF)			90012409
+;D, DL, L, UL:					(QCB, UB)			90012507
+;D, D:						([special] D, D)		90012602
+
+
+;SUPER MOTIONS
+;D, DR, R, D, DR, R:				(QCFx2)				90030016
+;D, DL, L, D, DL, L:				(QCBx2)				90030114
+;L, DL, D, DR, R, L, DL, D, DR, R:		(HCFx2)				90030416
+;R, DR, D, DL, L, R, DR, D, DL, L:		(HCBx2)				90030514
+;(charge) L, R, L, R:				([charge] B, F, B, F)		90030616
+;(charge) R, L, R, L:				([charge] F, B, F, B)		90030714
+;(charge) DL, DR, DL, UR:			([charge] DB, DF, DB, UF)	90030809
+;(charge) DR, DL, DR, UL:			([charge] DF, DB, DF, UB)	90030907
+;L, D, R, U, L, D, R, U:			(720)				90031018
+;L, U, R, D, L, U, R, D:			(720)				90031112
+;D, R, U, L, D, R, U, L:			(720)				90031214
+;D, L, U, R, D, L, U, R:			(720)				90031316
+;R, D, L, U, R, D, L, U:			(720)				90031418
+;R, U, L, D, R, U, L, D:			(720)				90031502
+;U, R, D, L, U, R, D, L:			(720)				90031614
+;U, L, D, R, U, L, D, R:			(720)				90031716
+;R, L, D, R:					(F, HCF)			90032016
+;L, R, D, L:					(B, HCB)			90032114
+;D, DR, R, D, L:				(QCF, HCB)			90032204
+;D, DL, L, D, R:				(QCB, HCF)			90032306
+;D, DR, R, DR, L:				(QCF, DF, B)			90032404
+;D, DL, L, DL, R:				(QCB, DB, F)			90032506
+;D, D, D:					(D, D, D)			90032602
+
+
+;SUPER MOTIONS (button inputs)
+;x, x, F, a, z:					(Shun Goku Satsu)		94000220
+
+
+
+;This is not a move, but it sets up var(36) to be set to a certain value if conditions are met
+;for a combo into a special move or super (used below).
+;Since a lot of moves rely on the same conditions, this reduces
+;redundant logic.
+[State -1, Combo condition Reset]
+type = Null
+trigger1 = 1 || var(2) := var(2) - (var(2)&35) ;Reset Special, Super, and Flip Cancel
+
+
+[State -1, Set Up Standard Cancel Bits]
+type = Null
+;Cancel From Normals
+trigger1 = (var(2)&1) = 0
+trigger1 = stateno = [200,450] ;Ground Normals
+trigger1 = movecontact
+trigger1 = 1 || (var(2) := (var(2)|1))
+trigger2 = (var(2)&1) = 0
+trigger2 = (stateno = 600) || (stateno = 610) || (stateno = 620) || (stateno = 630) || (stateno = 640 || stateno = 650) ;Air Normals
+trigger2 = movecontact
+trigger2 = 1 || (var(2) := (var(2)|1))
+;Cancel From Specials
+trigger3 = (var(2)&2) = 0
+trigger3 = stateno = 1000 || (stateno = [1000000,1000015]) || stateno = 1100 || (stateno = [1200,1210]) || (stateno = [1405,1415]) 
+trigger3 = movecontact 
+trigger3 = 1 || (var(2) := (var(2)|2))
+;Cancel Into Flip
+trigger4 = (var(2)&32) = 0 
+trigger4 = stateno = 1110 && movehit ;EX Broad Strokes
+trigger4 = 1 || (var(2) := (var(2)|32))
+
+
+;==============================================================================================
+;===================================<DIRECTIONAL COMMANDS>=====================================
+;==============================================================================================
+
+;==============================================================================================
+;These are required for the system to function; they are active whenever the specified direction
+;is currently being input, and disappear as soon as they are released (via a series of RemoveExplods
+;at the bottom of the Buffering system code block). They are used by the system to detect directional
+;releases, but can also be used outside of the Buffering system code block to detect when a specific
+;direction is being input or held down.
+;==============================================================================================
+
+
+[State -1, AssertSpecial: NoAirGuard]
+type = AssertSpecial
+trigger1 = P2DisT x < -12 && StateType = A
+trigger2 =  !NumExplod(90000004) && !NumExplod(90000006) && !NumExplod(90000001) && !NumExplod(90000003) && !NumExplod(90000007) && !NumExplod(90000009)
+trigger3 = StateNo = 105 ||StateNo = 110 || StateNo = 115 || StateNo = 111;5.1
+flag = NoAirGuard
+ignoreHitPause = 0
+
+     
+;The first state controller disables MUGEN's normal guard system if any of of these scenarios occur.
+[State -1, AssertSpecial: No StandGuard and NoCrouchGuard]
+type = AssertSpecial
+triggerAll = !AILevel
+trigger1 = P2dist x < -12 && StateType != A
+trigger2 = NumExplod(94646464) || NumExplod(92468246)
+trigger3 = command = "holdback" && command = "holdfwd" || command = "holdup" && command = "holddown"
+flag = NoStandGuard
+flag2 = NoCrouchGuard
+ignoreHitPause = 0
+
+
+;===========================================================================
+; SUPERS
+;===========================================================================
+
+;Finish Buster (236236PP)
+[State -1, 236236PP]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = power >= 2000
+triggerall = !Numhelper(2015) ;No Projectile
+triggerall = numexplod(90030016+(98*(facing!=1))) ;QCFx2
+triggerall = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2)
+trigger1 = ctrl
+trigger2 = (var(2)&3) != 0 ;Super and Special Cancel
+value = 2010
+
+
+
+
+;Galick Gun (j.236236P)
+[State -1, j.236236P]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType = A 
+triggerall = power >= 1000
+;triggerall = !Numhelper(2005) ;No Projectile
+triggerall = numexplod(90030016+(98*(facing!=1))) ;QCFx2
+triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) || NumExplod(90000215) || NumExplod(90000220) || NumExplod(90000225)
+trigger1 = ctrl
+trigger2 = (var(2)&3) != 0 ;Super and Special Cancel
+value = 2020
+
+
+
+;Another End (236236K)
+[State -1, 236236K]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A 
+triggerall = power >= cond((var(2)&512) != 0,2000,3000) ;Checks Emo Value
+;triggerall = !Numhelper(2005) ;No Projectile
+triggerall = numexplod(90030016+(98*(facing!=1))) ;QCFx2
+triggerall = NumExplod(90000230) || NumExplod(90000235) || NumExplod(90000240) || NumExplod(90000245) || NumExplod(90000250) || NumExplod(90000255)
+trigger1 = ctrl
+trigger2 = (var(2)&3) != 0 ;Super and Special Cancel
+value = 2030
+
+;Burning Attack (236236P)
+[State -1, 236236P]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A 
+triggerall = power >= 1000
+triggerall = !Numhelper(2005) ;No Projectile
+triggerall = numexplod(90030016+(98*(facing!=1))) ;QCFx2
+triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) || NumExplod(90000215) || NumExplod(90000220) || NumExplod(90000225)
+trigger1 = ctrl
+trigger2 = (var(2)&3) != 0 ;Super and Special Cancel
+value = 2000
+
+;===========================================================================
+; SPECIALS
+;===========================================================================
+
+
+;Flip (236K)
+[State -1, 236K]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+;triggerall = StateType = A 
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010104)))
+triggerall = NumExplod(90000230) || NumExplod(90000240) || NumExplod(90000250) || NumExplod(90000235) || NumExplod(90000245) || NumExplod(90000255)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+trigger3 = (var(2)&32) != 0 ;Flip Cancel
+value = 1400
+
+;Cross Slash (623PP)
+[State -1, 623PP]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = !Numhelper(1255) ;No Oki Projectile Out
+triggerall = StateType != A 
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010203)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010301)))
+triggerall = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1250
+
+
+;Cross Slash (623P)
+[State -1, 623P]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A 
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010203)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010301)))
+triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) || NumExplod(90000215) || NumExplod(90000220) || NumExplod(90000225)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1200
+
+
+;EX Broad Strokes (214PP)
+[State -1, 214PP]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = power >= 500
+triggerall = StateType != A 
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010104)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010006)))
+triggerall = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1105
+
+
+;Broad Strokes (214P)
+[State -1, 214P]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A 
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010104)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010006)))
+triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) || NumExplod(90000215) || NumExplod(90000220) || NumExplod(90000225)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1100
+
+;EX Shining Slashes (236PP)
+[State -1, 236PP]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = power >= 500
+triggerall = StateType != A
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010104)))
+triggerall = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1005
+
+
+;Shining Slashes (236P)
+[State -1, 236P]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90010006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90010104)))
+triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) || NumExplod(90000215) || NumExplod(90000220) || NumExplod(90000225)
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 1000
+
+;Zetto Counter - Ground
+[State -1, Z Counter - Ground]
+type = ChangeState
+trigger1 = !AILevel
+trigger1 = stateno=[150, 155];JNP4.x
+trigger1 = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000004)))
+trigger1 = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2) || (ifElse(NumExplod(90000230), 1, 0) + ifElse(NumExplod(90000240), 1, 0) + ifElse(NumExplod(90000250), 1, 0) >= 2) || (ifElse(NumExplod(90000235), 1, 0) + ifElse(NumExplod(90000245), 1, 0) + ifElse(NumExplod(90000255), 1, 0) >= 2)
+trigger1 = RoundState=2 && power>=1000 && StateType!=A
+trigger1 = ctrl = 0
+value = 750
+
+;ZettoCounter - Air
+[State -1, Z Counter - Air]
+type = ChangeState
+trigger1 = !AILevel
+trigger1 = stateno=[150, 155];JNP4.x
+trigger1 = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000004)))
+trigger1 = (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2) || (ifElse(NumExplod(90000205), 1, 0) + ifElse(NumExplod(90000215), 1, 0) + ifElse(NumExplod(90000225), 1, 0) >= 2) || (ifElse(NumExplod(90000230), 1, 0) + ifElse(NumExplod(90000240), 1, 0) + ifElse(NumExplod(90000250), 1, 0) >= 2) || (ifElse(NumExplod(90000235), 1, 0) + ifElse(NumExplod(90000245), 1, 0) + ifElse(NumExplod(90000255), 1, 0) >= 2)
+trigger1 = RoundState=2 && power>=1000 && StateType=A
+trigger1 = ctrl = 0
+value = 760
+
+;Power Charge
+[State -1]
+type = ChangeState
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = StateType != A
+triggerall = stateno != 900
+triggerall = Ctrl
+triggerall = NumExplod(90000210) && NumExplod(90000240) || command = "holdb" && command = "holdy"
+trigger1 = Power < 3000 
+value = 900
+
+; Iocus on my ouressure :)
+[State -1, Iocus]
+type = ChangeState
+triggerall= AIlevel<=0
+triggerall = stateno !=[1300,1302]
+triggerall = stateno != 106
+triggerall = ((command = "z" && command = "c") || (NumExplod(90000220) && NumExplod(90000250)) || ((command = "holdz" && command = "holdc") && (PrevStateNo = 8452 || PrevStateNo = 5120)))
+trigger1 = statetype = S
+trigger1 = ctrl
+value = 1300
+
+
+
+; Throw 
+[State -1, throw]
+type = changestate
+triggerall = Roundstate = 2
+triggerAll = !AILevel
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000006)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000004))) && NumExplod(90000800) || NumExplod(90000800)
+trigger1 = roundstate=2 && ctrl && statetype=S && stateno!=100
+value = 800
+
+
+;Air Dash Back
+[State -1, Back]
+type = ChangeState
+value = 115
+triggerall = !AILevel
+triggerall = var(10) = 0 ;limiter
+triggerall = pos Y < -20
+triggerall = stateno != 105
+triggerall = pos y < -30 || vel y > 0
+triggerall = (ifElse(Facing = 1, NumExplod(90001064),NumExplod(90001016)) || ifElse(Facing = 1, NumExplod(90001084),NumExplod(90001036))) || (ifElse(Facing = 1, NumExplod(90000024),NumExplod(90000026)) && (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2))
+triggerall = Vel X <= 0
+trigger1 = (StateType = A) && (ctrl) 
+
+;Air Dash Forward
+[State -1, Fwd]
+type = ChangeState
+value = 110
+triggerall = !AILevel
+triggerall = var(10) = 0 ;limiter
+triggerall = pos Y < -20
+triggerall = stateno != 105
+triggerall = pos y < -30 || vel y > 0
+triggerall = (ifElse(Facing = 1, NumExplod(90001016),NumExplod(90001064)) || ifElse(Facing = 1, NumExplod(90001036),NumExplod(90001084))) || (((ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2)) && !NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023) && !NumExplod(90000027) && !NumExplod(90000028) && !NumExplod(90000029) && (ifElse(Facing = 1, !NumExplod(90000024),!NumExplod(90000026))))
+trigger1 = (StateType = A) && (ctrl) 
+
+; Run Fwd
+[State -1, Run Fwd]
+type = ChangeState
+triggerall = AILevel<=0
+triggerall = roundstate = 2
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001016)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001064))) || (((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000026)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000024))) && (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2))
+trigger1 = statetype = S && ctrl
+trigger1 = roundstate=2 && (stateno!=[100,106])
+value = 100
+ 
+; Run Back
+[State -1, Run Back]
+type = ChangeState
+value = 105
+triggerall = AILevel<=0
+triggerall = roundstate = 2
+triggerall = ((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90001064)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90001016))) || (((ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000024)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000026))) && (ifElse(NumExplod(90000200), 1, 0) + ifElse(NumExplod(90000210), 1, 0) + ifElse(NumExplod(90000220), 1, 0) >= 2))
+triggerall = statetype = S
+trigger1 = ctrl
+
+;===========================================================================
+; Basics
+;===========================================================================
+
+
+
+[State -1, Stance (3HP)]
+type = ChangeState
+triggerall= !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000023)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000021))
+triggerall = NumExplod(90000220) ||  command = "z"
+TriggerAll = statetype != A  && !WinKo
+trigger1 = ctrl
+trigger2 = (var(2)&1) != 0 ;Special Cancel On
+value = 221
+
+[State -1, 6HP]
+type = ChangeState
+value = 225
+triggerAll = !AILevel 
+triggerall = Roundstate = [2,3]
+triggerall = cond( Facing = 1,NumExplod(90000006),NumExplod(90000004) )
+triggerall = NumExplod(90000220) ||  command = "z"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+trigger1 = StateType != A
+trigger1 = ctrl || stateno = 100
+
+[State -1, 6HK]
+type = ChangeState
+value = 255
+triggerAll = !AILevel 
+triggerall = Roundstate = [2,3]
+triggerall = cond( Facing = 1,NumExplod(90000006),NumExplod(90000004) )
+triggerall = NumExplod(90000250) ||  command = "c"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+trigger1 = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 210) || (stateno = 230) || (stateno = 240 || stateno = 250)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 410) || (stateno = 430) || (stateno = 440) 
+trigger3 = MoveContact 
+;-| Punches |--------------------------------------------------------
+;Stand Light Punch
+[State -1, Stand Light Punch]
+type = ChangeState
+value = 200
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000200) ||  command = "x"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+
+;Stand Medium Punch
+[State -1, Stand Medium Punch]
+type = ChangeState
+value = 210
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000210) ||  command = "y"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 230)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 430)  
+trigger3 = MoveContact 
+
+;Stand Strong Punch
+[State -1, Stand Strong Punch]
+type = ChangeState
+value = 220
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000220) ||  command = "z"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = (!NumExplod(90000001) && !NumExplod(90000002) && !NumExplod(90000003))
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 210) || (stateno = 230) || (stateno = 240)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 410) || (stateno = 430) || (stateno = 440) 
+trigger3 = MoveContact 
+
+;-| Kicks |--------------------------------------------------------
+;Stand Light Kick
+[State -1, Stand Light Kick]
+type = ChangeState
+value = 230
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000230) ||  command = "a"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+
+;Stand Medium Kick
+[State -1, Stand Medium Kick]
+type = ChangeState
+value = 240
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000240) ||  command = "b"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = StateType != A
+trigger1 = ctrl  || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 230)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 430)  
+trigger3 = MoveContact 
+
+;Stand Strong Kick 
+[State -1, Stand Strong Kick]
+type = ChangeState
+value = 250
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000250) ||  command = "c"
+triggerall = (!NumExplod(90000021) && !NumExplod(90000022) && !NumExplod(90000023))
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 210) || (stateno = 230) || (stateno = 240)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 410) || (stateno = 430) || (stateno = 440) 
+trigger3 = MoveContact 
+
+;-| Crouch Punches |--------------------------------------------------------
+;Crouch Light Punch
+[State -1, Crouch Light Punch]
+type = ChangeState
+value = 400
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000200) ||  command = "x"
+triggerall = NumExplod(90000021) || NumExplod(90000022) || NumExplod(90000023)
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+
+;Crouch Medium Punch
+[State -1, Crouch Medium Punch]
+type = ChangeState
+value = 410
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000210) ||  command = "y"
+triggerall = NumExplod(90000021) || NumExplod(90000022) || NumExplod(90000023)
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 230)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 430)  
+trigger3 = MoveContact 
+
+;Crouch Strong Punch
+[State -1, Crouch Strong Punch]
+type = ChangeState
+value = 420
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000220) ||  command = "z"
+triggerall = NumExplod(90000021) || NumExplod(90000022)
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 210) || (stateno = 230) || (stateno = 240)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 410) || (stateno = 430) || (stateno = 440) 
+trigger3 = MoveContact 
+
+;-| Crouch Kicks |--------------------------------------------------------
+;Crouch Crouch Light Kick
+[State -1, Crouch Light Kick]
+type = ChangeState
+value = 430
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000230) ||  command = "a"
+triggerall = NumExplod(90000021) || NumExplod(90000022) || NumExplod(90000023)
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+
+;Crouch Medium Kick
+[State -1, Crouch Medium Kick]
+type = ChangeState
+value = 440
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000240) ||  command = "b"
+triggerall = NumExplod(90000021) || NumExplod(90000022) || NumExplod(90000023)
+triggerall = StateType != A
+trigger1 = ctrl || stateno = 100
+trigger2 = (stateno = 200) || (stateno = 230)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 430)  
+trigger3 = MoveContact 
+
+;Crouch Strong Kick 
+[State -1, Crouch Strong Kick]
+type = ChangeState
+value = 450
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000250) ||  command = "c"
+triggerall = NumExplod(90000021) || NumExplod(90000022) || NumExplod(90000023)
+triggerall = StateType != A
+trigger1 = ctrl
+trigger2 = (stateno = 200) || (stateno = 210) || (stateno = 230) || (stateno = 240)  
+trigger2 = MoveContact 
+trigger3 = (stateno = 400) || (stateno = 410) || (stateno = 430) || (stateno = 440) 
+trigger3 = MoveContact 
+
+;-| Jump Punches |--------------------------------------------------------
+;Jump Light Punch
+[State -1, Jump Light Punch]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000200)||command = "x"
+triggerall = stateno != 600
+triggerall = statetype = A
+trigger1 = ctrl
+value = 600
+
+;Jump Medium Punch
+[State -1, Jump Medium Punch]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000210)||command = "y"
+triggerall = statetype = A
+trigger1 = ctrl
+trigger2 = (StateNo = 600) || (StateNo = 630)
+trigger2 = MoveContact
+value = 610
+
+;Jump Strong Punch 
+[State -1, Jump Strong Punch]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000220)||command = "z"
+triggerall = statetype = A
+trigger1 = ctrl
+trigger2 = (StateNo = 600) || (StateNo = 630) || (StateNo = 610) || (StateNo = 640)
+trigger2 = MoveContact
+value = 620
+
+;-| Jump Kicks |--------------------------------------------------------
+;Jump Light Kick
+[State -1, Jump Light Kick]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000230)||command = "a"
+triggerall = statetype = A
+trigger1 = ctrl 
+value = 630
+
+;Jump Medium Kick
+[State -1, Jump Medium Kick]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000240)||command = "b"
+triggerall = statetype = A
+triggerall = (stateno!=640); && (stateno!=645)
+trigger1 = ctrl 
+trigger2 = (StateNo = 600) || (StateNo = 630)
+trigger2 = movecontact
+value = 640
+
+;Jump Strong Kick
+[State -1, Jump Strong Kick]
+type = ChangeState
+triggerAll = !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000250)||command = "c"
+triggerall = statetype = A
+trigger1 = ctrl
+trigger2 = (StateNo = 600) || (StateNo = 630) || (StateNo = 610) || (StateNo = 640)
+trigger2 = MoveContact
+value = 650
+
+; Taunt
+[State -1, Taunt]
+type = ChangeState
+triggerall= !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000195)  ||  command = "start"
+triggerall = StateNo!=195
+trigger1 = StateType != A
+trigger1 = ctrl
+value = 195
+
+
+; Super Jump
+;This state executes only after performing the air launcher
+[State -1, Jump Launcher]
+type = ChangeState
+value = 10230
+triggerall= !AILevel
+triggerall = Roundstate = [2,3]
+triggerall = NumExplod(90000008) || NumExplod(90000009) || NumExplod(90000007)
+trigger1 = (StateNo = 420 && movehit)
+trigger2 = stateno = 1100 && anim = 1102 && movehit
+
+[State -1, Super Jump Forward]
+type = ChangeState
+value = 10232
+triggerall= !AILevel
+triggerall = Roundstate = [2,3]
+trigger1 = StateType = S
+trigger1 = ctrl
+trigger1 = NumExplod(90000408) 
+trigger1 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000009)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000007))
+
+[State -1, Super Jump Backward]
+type = ChangeState
+value = 10233
+triggerall= !AILevel
+triggerall = Roundstate = [2,3]
+trigger1 = StateType = S
+trigger1 = ctrl
+trigger1 = NumExplod(90000408)
+trigger1 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000007)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000009))
+
+[State -1, Super Jump Straight Up]
+type = ChangeState
+value = 10231
+triggerall = Roundstate = [2,3]
+triggerall= !AILevel
+trigger1 = StateType = S
+trigger1 = ctrl
+trigger1 = NumExplod(90000408)
+
+;==============================================================================================
+;==========================================<GUARDING>==========================================
+;==============================================================================================
+ 
+;==============================================================================================
+;Here, we override the MUGEN's default guard system, and add our own triggers. This will ensure
+;that the player can always block as long as they are holding a direction away from the opponent.
+;This block of code also adds "chicken guarding", which is allowing the player to air guard by holding
+;not only back, but down-back and up-back.
+ 
+;It is also recommended that you also override the guard states (120, 130, 131, 132, 140, 150, 151, 152, 154, 155)
+;with an updated version that uses the EXPLODsive buffering system. A copy of those fixed states
+;can be found in this character, and also in the release thread (here:PUT LINK HERE).
+;==============================================================================================
+ 
+[State -1, AssertSpecial: NoAirGuard]
+type = AssertSpecial
+trigger1 = P2DisT x < -12 && StateType = A
+trigger2 =  !NumExplod(90000004) && !NumExplod(90000006) && !NumExplod(90000001) && !NumExplod(90000003) && !NumExplod(90000007) && !NumExplod(90000009)
+trigger3 = StateNo = 110 || StateNo = 115 || StateNo = 111;5.1
+trigger4 = !CTRL && Time<3
+trigger5 = MoveType = A && Time<3
+flag = NoAirGuard
+ignoreHitPause = 0
+ 
+;These three state controllers are only used in three siuations: when the character has landed from a jump
+;after switching sides (to get around a MUGEN bug where a character's directions don't switch until a
+;tick has passed, after they've landed from a jump and switched sides); if one of the control reversing
+;explods is active, or if (on a keyboard) two opposite directions are held simultaneously. For the first
+;two cases, guarding should still be possible, but in the third, guarding should be disabled. In all other
+;situations, MUGEN's default guard behavior works well enough!
+ 
+;The first state controller disables MUGEN's normal guard system if any of of these scenarios occur.
+[State -1, AssertSpecial: No StandGuard and NoCrouchGuard]
+type = AssertSpecial
+triggerAll = !AILevel
+trigger1 = P2dist x < -12 && StateType != A
+trigger2 = NumExplod(94646464) || NumExplod(92468246)
+trigger3 = command = "holdback" && command = "holdfwd" || command = "holdup" && command = "holddown"
+trigger4 = !CTRL && Time<3
+trigger5 = MoveType = A && Time<3
+flag = NoStandGuard
+flag2 = NoCrouchGuard
+ignoreHitPause = 0
+ 
+
+[State -1, Stand Blocking]
+type = ChangeState
+triggerAll = !AILevel
+triggerAll = InGuardDist
+triggerAll = StateType = S
+triggerall = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000004)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000006))
+trigger1 = ctrl
+trigger2 = StateNo = [100,101]
+value = 120
+ 
+[State -1, Crouch Blocking]
+type = ChangeState
+triggerAll = !AILevel
+triggerAll = InGuardDist
+triggerAll = StateType = C
+triggerall = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000001)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000003))
+trigger1 = ctrl
+trigger2 = StateNo = [100,101]
+value = 120
+ 
+[State -1, Air Blocking]
+type = ChangeState
+triggerAll = !AILevel 
+triggerall = !fvar(21)
+triggerAll = InGuardDist
+triggerAll = StateType = A
+triggerAll = ctrl
+triggerall = StateNo != 110 && StateNo != 115 && StateNo != 111;5.1
+trigger1 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000004)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000006))
+trigger2 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000001)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000003))
+trigger3 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000007)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000009))
+value = 120
+ 
+[State -1, Air Blocking]
+type = ChangeState
+triggerAll = !AILevel 
+triggerall = !fvar(21)
+triggerAll = InGuardDist
+triggerAll = StateType = A
+triggerAll = StateNo = 5210 && Time = 14
+trigger1 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000004)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000006))
+trigger2 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000001)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000003))
+trigger3 = (ifElse(P2DisT x < -12, Facing = -1, Facing = 1) && NumExplod(90000007)) || (ifElse(P2DisT x < -12, Facing = 1, Facing = -1) && NumExplod(90000009))
+value = 120
+
+;====================================
+;AI CODING
+;====================================
+
+
+;AI Jump
+[State 0, ChangeState AI Jump]
+type = ChangeState
+triggerall = AILevel>0 && numenemy && roundstate=2 && StateType = S  
+triggerall = Ctrl = 1
+trigger1 = random <10*(AIlevel ** 2 / 64.0)
+trigger1 = (StateNo = 20) && Time >15
+trigger2 = p2bodydist x<140
+trigger2 = P2MoveType = H && P2StateType = A
+trigger2 = random <20*(AIlevel ** 2 / 64.0)
+trigger3 = P2BodyDist Y <0
+trigger3 = P2MoveType = A
+trigger3 = enemynear, Facing = Facing
+trigger3 = random <30*(AIlevel ** 2 / 64.0)
+trigger3 = P2BodyDist X = [10,30]
+value = 40
+ctrl = 0
+
+[State -1, AI Guard]
+type= changestate
+triggerall = numenemy
+triggerall= AILevel>0
+triggerall= roundstate=2 && inguarddist
+triggerall= ctrl && (stateno!=[120,155])&& !(enemynear,ctrl)
+triggerall = enemynear, time > 5
+trigger1= !(enemynear,hitdefattr=SCA,AT) && (enemynear,time<120)
+trigger2= random < 14*(AIlevel ** 2 / 64.0) && (enemynear,hitdefattr=SCA,NA)
+trigger3= random < 28*(AIlevel ** 2 / 64.0) && (enemynear,hitdefattr=SCA,SA)
+trigger4= random < 92*(AIlevel ** 2 / 64.0) && (enemynear,hitdefattr=SCA,HA)
+value=120
+
+[State -1, AI Guard fix]
+Type=Assertspecial
+Triggerall=StateNo!=[120,155]
+Trigger1=AILevel>0
+flag=noairguard
+flag2=nocrouchguard
+flag3=nostandguard
+
+[State -1, Fall Recovery AI]
+type=ChangeState
+value= ifelse((pos y>=-20), 5200, 5210)
+triggerall = numenemy
+triggerall= AILevel>0 
+triggerall= RoundState=2 && alive
+triggerall= StateNo=5050 && canrecover
+trigger1= vel y>=-1 && ceil(random<=50*(AILevel**2/64.0))
+
+;AI Zetto Counter
+[State -1, AI Zetto counter]
+type= ChangeState
+trigger1= AILevel>0 && numenemy && roundstate=2 && statetype!=A && power>=1000
+trigger1= stateno=[150, 155]
+trigger1= random < 25*(AIlevel ** 2 / 64.0)
+trigger1= (p2bodydist x=[0,50]) && (life<.5*lifemax)
+trigger1 = CTRL = 0
+value=750
+
+;Air Zetto Counter
+[State -1, AI Air Zetto counter]
+type= ChangeState
+trigger1= AILevel>0 && numenemy && roundstate=2 && statetype=A && power>=1000
+trigger1= stateno=[150, 155]
+trigger1= random < 25*(AIlevel ** 2 / 64.0)
+trigger1= (p2bodydist x=[0,50]) && (life<.5*lifemax)
+trigger1 = CTRL = 0
+value=760
+
+[State -1, AI Focus Attack]
+type = ChangeState
+triggerall= AILevel>0 && numenemy && roundstate = 2 && (stateno !=[1300,1302]) && stateno != 106 && statetype = S && (enemynear, Movetype != A)
+triggerall= (p2bodydist x = [45,135]) && (p2bodydist y = [ -70, 0]) && (p2statetype != L) && (enemynear, vel y >= 0)
+triggerall= (enemynear, const(size.head.pos.y) <= -40) || (enemynear, statetype != A)
+trigger1 = ctrl && random<25*(AIlevel ** 2 / 64.0)
+trigger2 = ctrl && random<125*(AIlevel ** 2 / 64.0)
+trigger2 = P2BodyDist X = [-20,60]
+trigger2 = P2MoveType = A && (p2bodydist y = [ -70, 0])
+trigger2 = enemynear, HitDefAttr = SCA, NA
+value = 1300
+
+;AI Power Charge
+[State -1, AI Power Charge]
+type=ChangeState
+triggerall= AILevel>0 && numenemy && roundstate=2 && statetype!=A
+triggerall= power<const(data.power) && enemynear,Movetype!=A && !(enemynear,ctrl)
+triggerall=  power < const(data.power) && power < powermax
+triggerall= !inguarddist && random < 200*(AIlevel ** 2 / 64.0) 
+triggerall = stateno != [900,901]
+triggerall = prevstateno != [900,901]
+triggerall= ctrl
+trigger1=(enemynear,Movetype=H||enemynear,statetype=L)
+trigger2=enemynear,vel x<0
+trigger3=enemynear,stateno=[120,155]
+trigger4=enemynear,Movetype=I
+value=900

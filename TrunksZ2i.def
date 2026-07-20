@@ -30,6 +30,7 @@ st5       = states/normals.cns
 st6	= states/specials.cns
 st7	= states/supers.cns
 st8	= config.txt
+st9 = states/finishers.cns
 stcommon = common1.cns
 
 ;====================================================================

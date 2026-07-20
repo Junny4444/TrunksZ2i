@@ -1,0 +1,9 @@
+;Another End
+[Statedef 2030]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = cond((var(2)&512) != 0,2000,3000)

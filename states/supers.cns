@@ -85,6 +85,20 @@ pos = 0,0
 name = "Burning Attack"
 persistent = 0
 
+
+[State 0, Burning Attack FX]
+type = Explod
+trigger1 = anim = stateno+1 && animelem = 3
+anim = 2007
+pos = 26,-76 
+postype = p1
+removetime = -2
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+scale = 1,1
+persistent = 0
+
 [State 0, Burning Attack Goes SND]
 type = PlaySnd
 trigger1 = anim = stateno+1 && animelem = 3
@@ -147,7 +161,7 @@ ignorehitpause = 1
 type = BindToRoot
 trigger1 = !prevstateno
 time = 1
-pos = 60,-70
+pos = 65,-70
 persistent = 0
 
 [State 0, Scale DMG]
@@ -256,6 +270,13 @@ sprpriority = 5
 type = PlaySnd
 trigger1 = !time
 value = S2511,0
+
+
+[State 0, Assertspecial]
+type = Assertspecial
+trigger1 = 1
+flag = Noshadow
+ignorehitpause = 1
 
 
 [State 0, DestroySelf]
@@ -1051,4 +1072,55 @@ movetype = A
 ctrl = 0
 anim = stateno
 velset = 0,0
-poweradd = -1000
+poweradd = cond((var(2)&512) != 0,2000,3000)
+
+
+
+
+[State 0, Whoosh]
+type = PlaySnd
+trigger1 = animelem = 1
+value = 0, 1
+
+[State 0, missed voice]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 5000,6
+channel = 0
+
+
+[State 200, 1]
+type = HitDef
+triggerall = abs(floor((Pos X - enemynear,pos X - enemynear,vel X) * facing)) <= 70
+trigger1 = !movecontact
+trigger1 = (enemynear, StateNo != [150,155])  
+attr = S, HT
+damage = 0,0
+animtype = Hard
+hitflag = M
+pausetime = 0,0
+guard.pausetime = 0,0
+guard.dist = 0
+priority = 1,Miss
+sparkno = -1
+p1facing = 1
+p2facing = 1
+hitonce = 1
+guard.dist = 0
+fall = 1
+fall.recover = 0
+hitsound = s800,1
+ID = stateno
+fall.envshake.ampl = ID
+
+
+
+
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1 

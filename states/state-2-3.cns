@@ -9,6 +9,7 @@ text = "var(16) = %d, var(15) = %d"
 params = var(16), var(15)
 
 
+
 [State 0, VarAdd]
 type = VarAdd
 trigger1 = NumHelper(19875)

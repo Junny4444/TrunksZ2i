@@ -591,6 +591,9 @@ type = ChangeState
 triggerall = Roundstate = 2
 triggerAll = !AILevel
 triggerall = StateType != A 
+triggerall = enemy, name != "Saibamen Z2" && authorname = "Team Z2"
+triggerall = TeamMode != Simul
+triggerall = enemyNear,TeamMode != Simul
 triggerall = power >= cond((var(2)&512) != 0,2000,3000) ;Checks Emo Value
 ;triggerall = !Numhelper(2005) ;No Projectile
 triggerall = numexplod(90030016+(98*(facing!=1))) ;QCFx2

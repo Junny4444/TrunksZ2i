@@ -1081,6 +1081,12 @@ trigger1 = 1 || var(15) := 0 ;Superpause Time
 persistent = 0
 
 
+[State 0, Init Finisher Attempt Bit]
+type = Null
+trigger1 = 1 || var(2) := (var(2)|1024*1)
+persistent = 0
+
+
 [State 0, Whoosh]
 type = PlaySnd
 trigger1 = animelem = 3

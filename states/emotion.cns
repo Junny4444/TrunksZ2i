@@ -1,0 +1,132 @@
+
+;Emo Activate
+[Statedef 3000]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = stateno
+velset = 0,0
+poweradd = -2000
+sprpriority = 2
+
+
+
+[State 0, Turn Emo On]
+type = Null
+trigger1 = animelemtime(4) = 0
+trigger1 = 1 || var(2) := (var(2)|512*1) ;Bit Set
+trigger1 = 1 || var(40) := 0
+ignorehitpause = 1
+
+[State 200, BGPalFX]
+type = BGPalFX
+trigger1 = animelemtime(2)=0
+time = -animtime
+add	= -100,-100,-100
+mul	= 100,100,256
+invertall = 0
+color = 256
+
+
+[State 0, Start Sound]
+type = PlaySnd
+trigger1 = animelemtime(2) = 0
+value = 2350,2
+
+
+
+
+[State 3000, superpause]
+type = superpause
+trigger1 = animelemtime(2) = 0
+time = -animtime
+p2defmul = 1
+unhittable = 1
+anim = -1
+darken = 0
+movetime = -animtime
+
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = animelemtime(4) = 0
+time = 6
+add = 255,255,255
+persistent = 0
+
+
+[State 4500, Charge SND]
+type = PlaySnd
+trigger1 = animelemtime(4)=0
+value = 8,1
+volumescale = 255
+
+[State 4500, Charge SND]
+type = PlaySnd
+trigger1 = animelemtime(4)=0
+value = 8,0
+pan = 1
+loop = 3
+channel = 28
+volumescale = 100
+
+
+[State 0, Aura]
+type = Explod
+trigger1 = animelemtime(4) = 0
+anim = 905
+ID = 905
+postype = P1
+supermovetime = -animtime
+pos = 0,-2
+sprpriority = -1
+facing = 1
+bindtime = 1
+removetime = -1
+
+
+[State 0, shake]
+type = EnvShake
+triggerall = anim = stateno && animelemtime(4) >= 0
+trigger1 = !(time%4)
+time=4
+freq=80
+ampl=1+0.02*time
+
+
+[State 0, Remove Aura]
+type = RemoveExplod
+trigger1 = animelemtime(26) = 0
+id = 905
+
+
+
+
+[State 0, Aura End]
+type = Explod
+trigger1 = animelemtime(26) = 0
+anim = 906
+postype = P1
+pos = 0,-2
+sprpriority = -1
+supermovetime = -animtime
+facing = 1
+bindtime = 1
+removetime = -2
+
+
+[State 0, End SND]
+type = PlaySnd
+trigger1 = animelemtime(26)=0
+value = 8,1
+channel = 28
+volumescale = 100
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 0
+ctrl = 1
+

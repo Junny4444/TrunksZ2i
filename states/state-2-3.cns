@@ -131,6 +131,16 @@ value = 3000
 ignorehitpause = 1
 ;-------------
 
+
+
+[State 0, Turn Off Emo If Finisher Attempted]
+type = Null
+triggerall = (var(2)&1024) != 0 ;Init Finisher Bit On
+trigger1 = stateno != [2030,2031] || movetype = H
+trigger1 = 1 || var(2) := var(2) - (var(2)&512)
+ignorehitpause = 1
+
+
 ;=======================================================
 ;Advanced EXPLODsive buffer turning
 ;=======================================================

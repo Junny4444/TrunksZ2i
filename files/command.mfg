@@ -553,6 +553,23 @@ ignoreHitPause = 0
 ; SUPERS
 ;===========================================================================
 
+
+;Emo Actviate
+[State -1, Activate Emo]
+type = ChangeState
+triggerall = TeamMode != Simul
+triggerall = enemyNear,TeamMode != Simul
+triggerall = (enemy,Name != "Saibamen Z2")
+triggerall = AILevel<=0
+triggerall = roundstate = 2
+triggerall = (var(2)&512) = 0 ;No Emo
+triggerall = NumExplod(90012602)
+triggerall = NumExplod(90000210) && NumExplod(90000240) || NumExplod(90000215) && NumExplod(90000245)
+triggerall = statetype != A  && !WinKo
+trigger1 = Ctrl
+trigger2 = stateno = [900,901]
+value = 3000
+
 ;Finish Buster (236236PP)
 [State -1, 236236PP]
 type = ChangeState
@@ -615,6 +632,9 @@ triggerall = NumExplod(90000200) || NumExplod(90000205) || NumExplod(90000210) |
 trigger1 = ctrl
 trigger2 = (var(2)&3) != 0 ;Super and Special Cancel
 value = 2000
+
+
+
 
 ;===========================================================================
 ; SPECIALS

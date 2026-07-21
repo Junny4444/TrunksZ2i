@@ -31,6 +31,7 @@ st6	= states/specials.cns
 st7	= states/supers.cns
 st8	= config.txt
 st9 = states/finishers.cns
+st1 = states/emotion.cns
 stcommon = common1.cns
 
 ;====================================================================

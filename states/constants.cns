@@ -14,6 +14,7 @@
 ;  128 - j.236K EX Followup Limiter
 ;  256 - Flip done from Ground or Air
 ;  512 - Emo Turned On
+;  1024 - Turn Off Emo When On 
 ;3: 
 ;4: Jump variable (from normal or super jump) - Ki Blast Charge Variable
 ;5: Allows player to use directions to change Pal (config)

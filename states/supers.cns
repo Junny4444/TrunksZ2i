@@ -1072,19 +1072,23 @@ movetype = A
 ctrl = 0
 anim = stateno
 velset = 0,0
-poweradd = cond((var(2)&512) != 0,2000,3000)
+poweradd = -cond((var(2)&512) != 0,2000,3000)
 
-
+[State 0, Reset Superpause On]
+type = Null
+trigger1 = 1 || var(14) := 0 ;Turn Superpause Off
+trigger1 = 1 || var(15) := 0 ;Superpause Time
+persistent = 0
 
 
 [State 0, Whoosh]
 type = PlaySnd
-trigger1 = animelem = 1
+trigger1 = animelem = 3
 value = 0, 1
 
 [State 0, missed voice]
 type = PlaySnd
-trigger1 = animelem = 3
+trigger1 = animelem = 5
 value = 5000,6
 channel = 0
 
@@ -1098,7 +1102,7 @@ attr = S, HT
 damage = 0,0
 animtype = Hard
 hitflag = M
-pausetime = 0,0
+pausetime = 8,8
 guard.pausetime = 0,0
 guard.dist = 0
 priority = 1,Miss
@@ -1114,6 +1118,60 @@ ID = stateno
 fall.envshake.ampl = ID
 
 
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = movehit && numtarget(stateno)
+value = SCA
+time = 1
+ignorehitpause = 1
+
+
+[State 3000, superpause]
+type = superpause
+trigger1 = anim = stateno && animelemtime(2) = 0
+trigger1 = 1 || var(15) := time+59 ;Superpause time
+trigger1 = 1 || var(14) := 1 ;Turn Superpause On
+time = var(15)-time
+p2defmul = 1
+unhittable = 1
+anim = -1
+sound = s2350,0
+darken = 0
+movetime = var(15)-time
+persistent = 0
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = anim = stateno && animelemtime(2) >= 0 && time <= var(15) && var(14)
+flag = noBG
+flag2 = noFG
+
+[State 0, Super FX]
+type = Explod
+trigger1 = anim = stateno && animelemtime(2) = 0
+anim = 2441
+id = 2441
+pos = 0,-65 
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+removetime = -2
+sprpriority = 8
+ownpal = 1
+bindtime = -1
+scale = 1,1
+persistent = 0
+
+
+[State 0, Hit]
+type = ChangeState
+trigger1 = numtarget(stateno)
+trigger1 = movehit
+trigger1 = !(target,ishelper)
+value = stateno+1
+ctrl = 0
+ignorehitpause = 1
 
 
 
@@ -1124,3 +1182,134 @@ type = ChangeState
 trigger1 = !animtime
 value = 0
 ctrl = 1 
+
+;Another End Throw
+[Statedef 2031]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = TimerFreeze
+
+[State 0, Cinematic Explod]
+type = Explod
+trigger1 = !Numexplod(991901)
+anim = 15999
+ID = 991901
+
+[State 0, Reset Finisher Stateno]
+type = Null
+trigger1 = 1 || var(14) := 0
+persistent = 0
+ignorehitpause = 1
+
+
+
+
+[State 0, Set TargetBinds] ;X and Y Pos
+type = Null
+trigger1 = animelemno(0) = 1
+trigger1 = 1 || var(16) := 31 || var(17) := -18 
+trigger2 = animelemno(0) = 2
+trigger2 = 1 || var(16) := 0 || var(17) := -56
+ignorehitpause = 1
+
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+
+[State 0, TargetBind]
+type = TargetBind
+triggerall = numtarget
+trigger1 = animelemno(0) < 3
+time = 1
+pos = var(16),var(17)
+ignorehitpause = 1
+
+
+[State 0, Whoosh]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 0, 2
+
+
+
+[State 0, TargetState]
+type = TargetState
+trigger1 = numtarget
+value = stateno+1
+ID = prevstateno
+persistent = 0
+ignorehitpause = 1
+
+[State 0, TargetVelSet]
+type = TargetVelSet
+trigger1 = numtarget
+trigger1 = animelemno(0) = 3
+y = -20
+ID = prevstateno
+ignorehitpause = 1 
+persistent = 0
+
+
+
+
+[State 0, Set Finisher Level]
+type = Null
+trigger1 = floor(var(40)/(var(41)/3)) = 0 ;LVL 0
+trigger1 = 1 || var(14) := 200000
+trigger2 =  floor(var(40)/(var(41)/3)) = 1 ;LVL 1
+trigger2 = 1 || var(14) := 200000
+trigger3 =  floor(var(40)/(var(41)/3)) = 2 ;LVL 2
+trigger3 = 1 || var(14) := 200000
+trigger4 =  floor(var(40)/(var(41)/3)) = 3 ;LVL 3
+trigger4 = 1 || var(14) := 200000
+persistent = 0
+
+
+[State 0, To Finisher]
+type = ChangeState
+trigger1 = var(14) && !animtime
+value = var(14)
+ctrl = 0
+ignorehitpause = 1
+
+
+
+;P2 Thrown By Another End
+[Statedef 2032]
+type = A
+physics = N
+movetype = H
+ctrl = 0
+anim = 5030
+velset = 0,0
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+
+
+[State 0, Gethit]
+type = ChangeAnim2
+trigger1 = stateowner,anim = stateno-1
+value = stateno
+elem = stateowner,animelemno(0)

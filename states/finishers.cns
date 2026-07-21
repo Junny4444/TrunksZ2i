@@ -1,9 +1,418 @@
-;Another End
-[Statedef 2030]
+;Another End LVL 0
+[Statedef 200000]
 type = S
 physics = N
 movetype = A
 ctrl = 0
 anim = stateno
 velset = 0,0
-poweradd = cond((var(2)&512) != 0,2000,3000)
+
+
+[State 0, TargetState]
+type = Targetstate
+trigger1 = numtarget
+value = stateno + 100
+persistent = 0
+
+
+[State 0, TargetBind]
+type = TargetBind
+trigger1 = numtarget
+time = 1
+pos = 0,0
+persistent = 0
+
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = TimerFreeze
+
+
+
+
+[State 0, PosAdd]
+type = PosAdd
+triggerall = anim = stateno
+trigger1 = animelem = 2
+x = frontedgedist
+
+
+[State 0, TP SND]
+type = PlaySnd
+triggerall = anim = stateno
+trigger1 = animelem = 2
+value = S2302,0
+
+
+
+
+
+[State 0, Eyes Closed]
+type = Explod
+trigger1 = anim = stateno && animelemtime(3) >= 0 && time >= 40 
+trigger1 = !Numexplod(stateno+5)
+anim = stateno+5
+ID = stateno+5
+postype = P1
+pos = 0,0
+bindtime = -1
+removetime = -1
+persistent = 0
+sprpriority = 5
+
+
+
+
+[State 0, Slash]
+type = ChangeAnim
+trigger1 = anim = stateno && animelemtime(3) >= 0 && time >= 90
+value = stateno+10
+persistent = 0
+
+
+[State 0, Take Out Sword SND]
+type = PlaySnd
+trigger1 = anim = stateno+10
+value = S12,1
+persistent = 0
+
+
+[State 0, Remove Eyes]
+type = RemoveExplod
+trigger1 = anim = stateno+10
+id = stateno+5
+persistent = 0
+
+
+
+[State 0, Turn]
+type = Turn
+trigger1 = anim = stateno+10
+persistent = 0
+
+
+
+[State 0, TargetVelSet]
+type = TargetVelSet
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(3) = 0
+y = 20
+persistent = 0
+
+
+
+[State 0, Hit]
+type = TargetState
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = stateno+105
+persistent = 0
+
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = -ceil(ifElse(fvar(11) * 250 < 100, 100, fvar(11) * 250))
+kill = 1
+absolute = 0
+
+
+
+[State 0, Hit FX]
+type = Explod
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+anim = 7100
+postype = P1
+pos = ceil(abs(pos x - target,pos x)),-100
+sprpriority = 4
+facing = 1
+bindtime = 1
+removetime = -2
+
+
+[State 0, Whoosh]
+type = PlaySnd
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = S0,8
+
+
+[State 0, BGPalFX]
+type = BGPalFX
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemno(0) = 5
+time = 1
+add = 255,255,255
+
+
+[State 0, Cool FX]
+type = AssertSpecial
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemno(0) = 5
+flag = NoBarDisplay
+flag2 = GlobalNoShadow
+flag3 = NoMusic
+
+
+[State 0, Black FX]
+type = PalFX
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemno(0) = 5
+time = 1
+add = -255,-255,-255
+ignorehitpause = 1
+
+
+[State 0, EnvShake]
+type = EnvShake
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+time = 20
+freq = 100
+ampl = 6
+persistent = 0
+
+
+
+[State 0, PlaySnd]
+type = PlaySnd
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = S5,11
+
+
+
+[State 0, HitAdd]
+type = HitAdd
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = 1
+
+
+[State 0, TargetBind]
+type = TargetBind
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+time = 1
+pos = 80,-30
+persistent = 0
+
+
+[State 0, TargetFacing]
+type = TargetFacing
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(5) = 0
+value = -1
+persistent = 0
+
+[State 0, TargetVelSet]
+type = TargetVelSet
+triggerall = numtarget
+trigger1 = anim = stateno+10 
+trigger1 = animelemtime(6) = 0
+x = -18
+y = -3
+persistent = 0
+
+
+[State 0, Cinematic Explod Remove]
+type = RemoveExplod
+trigger1 = anim = stateno+10 && !animtime
+id = 991901
+
+
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = anim = stateno+10 && !animtime
+value = 0
+ctrl = 1
+
+
+;LVL 0 P2 Start
+[Statedef 200100]
+type = A
+physics = N
+movetype = H
+ctrl = 0
+anim = cond(selfanimexist(5061),5061,5030)
+velset = 0,0
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = 1
+x = stateowner,pos x - (20*facing)
+y = -gameheight
+persistent = 0
+
+
+
+;LVL 0 P2 Hit
+[Statedef 200105]
+type = A
+physics = N
+movetype = H
+ctrl = 0
+velset = -0.2,-0.2
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+[State 0, ChangeAnim2]
+type = ChangeAnim2
+trigger1 = 1
+value = stateno
+persistent = 0
+
+
+
+[State 2070, Hit wall]
+type = ChangeState
+triggerall = vel x < -1
+triggerall = alive
+triggerall = Pos y < -15
+trigger1 = BackEdgeBodyDist <= 20
+trigger2 = FrontEdgeBodyDist <= 20
+value = stateno+5
+
+[State 2070, Break through wall]
+type = ChangeState
+triggerall = vel x < -1
+triggerall = !alive
+triggerall = Pos y < -15
+trigger1 = BackEdgeBodyDist <= 20
+trigger2 = FrontEdgeBodyDist <= 20
+value = 1323
+
+
+[State 0, Offset]
+type = Offset
+trigger1 = time%2 = 0 && anim = stateno && vel x <= -0.2
+x = 1
+ignorehitpause = 1
+
+
+[State 0, PalFX]
+type = PalFX
+trigger1 = anim = stateno && vel x = -0.2
+time = 1
+add = -255,-255,-255
+ignorehitpause = 1
+
+ 
+
+;----------------------------------------------------------------------------------------
+;P2 LVL 0 Hit Wall
+[statedef 200110]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 0, ChangeAnim2]
+type = ChangeAnim2
+trigger1 = !Time
+value = stateno
+
+
+[state 1471, changestate]
+type = changestate
+trigger1 = time >= 40
+value = stateno+5
+
+;-----------------------------------------------------------------------------------------
+;P2 LVL 0 Slide from wall
+[statedef 200115]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+
+[state 1020, velset]
+type = velSet
+trigger1 = !time
+y = .2
+
+[state 1020, veladd]
+type = veladd
+trigger1 = 1
+y = .45
+
+[state 1006, position]
+type = posSet
+trigger1 = (Pos y >= 0) && (Vel y > 0)
+y = 0
+
+[state 1060, changestate]
+type = changestate
+triggerall = pos Y >= 0 && Vel Y > 0
+trigger1 = alive
+value = 5954
+
+[state 1060, changestate]
+type = changestate
+triggerall = pos Y >= 0 && Vel Y > 0
+trigger1 = !alive
+value = 5100
+

@@ -517,6 +517,18 @@ value		= 15000, 0
 ignorehitpause	= 1
 channel		= 22
 
+
+[State -2, Wall Hit sound effect];When P2 Hits Wall
+type = PlaySnd
+triggerall	= NumTarget
+triggerall	= Target, Time = 1
+trigger1		= Target, StateNo = 200110	;custom state: Wall Hit
+value = 5,5
+channel = 23
+
+
+
+
 ;Zetto ground recovery redirect
 [State 0, TargetState]
 type = TargetState
@@ -770,7 +782,7 @@ triggerall	= NumTarget
 triggerall = !target,IsHelper
 triggerall = target, Time = 1
 triggerall = !NumExplod(8402)
-trigger1		= Target,StateNo = 1557  ;after EX Hurricane Kick
+trigger1		= Target,StateNo = 200110  ;after LVL 0
 ID		= 8402
 anim		= 8402
 pos		= -20, -50
@@ -788,7 +800,7 @@ triggerall	= NumTarget
 triggerall = !target,IsHelper
 triggerall = target, Time = 1
 triggerall = !NumExplod(8403)
-trigger1		= Target,StateNo = 1557  ;after EX Hurricane Kick
+trigger1		= Target,StateNo = 200110  ;after LVL 0
 ID		= 8403
 anim		= 8403
 pos		= -20, -50

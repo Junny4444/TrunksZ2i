@@ -1,5 +1,5 @@
 ;==============================================================
-; CNS File for Name by Team Z2
+; CNS File for Trunks by Team Z2i
 ; Normal states : standing, crouching & jumping basics, etc.
 ;==============================================================
 ;---------------------------------------------------------------------------
@@ -586,6 +586,16 @@ type = Null
 trigger1 = animelem = 2
 trigger1 = 1 || var(2) := (var(2)|64)
 persistent = 0
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+40,var(41))
+ignorehitpause = 1
+persistent = 0
+
 
 
 [state 0, Smoke FX]

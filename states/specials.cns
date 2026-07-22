@@ -2258,7 +2258,7 @@ triggerall = time <= 0
 trigger1 = var(15) = 0 ;LP
 trigger1 = 1 || var(16) := 26 || fvar(14) := -5 || fvar(15) := -6 ;X and Y
 trigger2 = var(15) = 1 ;MP
-trigger2 = 1 || var(16) := 35 || fvar(14) := -2 || fvar(15) := -9 ;X and Y
+trigger2 = 1 || var(16) := 35 || fvar(14) := -2 || fvar(15) := -7 ;X and Y
 trigger3 = var(15) = 2 ;HP
 trigger3 = 1 || var(16) := 49 || fvar(14) := -0.5 || fvar(15) := -11 ;X and Y
 persistent = 0

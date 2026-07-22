@@ -416,3 +416,200 @@ triggerall = pos Y >= 0 && Vel Y > 0
 trigger1 = !alive
 value = 5100
 
+
+;Another End LVL 1
+[Statedef 200500]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+anim = stateno
+velset = 0,0
+
+
+[State 0, Setup]
+type = Null 
+trigger1 = 1 || fvar(2) := 0.6 ;Scale for FX
+trigger1 = 1 || fvar(3) := 1 ;Max Scale For FX
+trigger1 = 1 || var(14) := 0 ;Time Till Fire Count
+trigger1 = 1 || var(15) := 180 ;Time Till Fire Set
+persistent = 0
+ignorehitpause = 1
+
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = animelemtime(3) >= 0 
+flag = NOBG
+flag2 = NOFG
+flag3 = NoBarDisplay
+ignorehitpause = 1
+
+
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = animelemtime(3) >= 0 
+value = 0
+movecamera = 0,0
+
+
+[State 0, TargetState]
+type = Targetstate
+trigger1 = numtarget
+value = stateno + 100
+persistent = 0
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = animelem = 3
+x = 0
+y = 0
+persistent = 0
+
+
+[State 0, FX 1]
+type = Explod
+trigger1 = animelemno(0) = 7
+trigger1 = !Numexplod(200505)
+anim = 200505
+ID = 200505
+postype = P1
+pos = 0,0
+ownpal = 1
+bindtime = -1
+removetime = -1
+sprpriority = -1
+
+
+[State 0, FX 2]
+type = Explod
+trigger1 = animelemno(0) = 7
+trigger1 = !Numexplod(200510)
+anim = 200510
+ID = 200510
+postype = P1
+pos = 0,0
+bindtime = -1
+ownpal = 1
+removetime = -1
+sprpriority = 4
+
+
+[State 0, Scale FX 1]
+type = ModifyExplod
+trigger1 = numexplod(200505) && fvar(2) <= fvar(3)
+ID = 200505
+scale = fvar(2),fvar(2)
+
+
+[State 0, Scale FX 2]
+type = ModifyExplod
+trigger1 = numexplod(200510) && fvar(2) < fvar(3)
+trigger1 = 1 || fvar(2) := fvar(2)+0.04  ;Scale Add
+ID = 200510
+scale = fvar(2),fvar(2)
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = animelemtime(6) >= 0 && time%20 = 0
+anim = 1206
+id = 1206
+pos = -10,0
+postype = P1
+sprpriority = 3
+ownpal = 1
+removetime = -2
+ignorehitpause = 1
+scale = .8,.8
+
+
+[state 0, Smoke FX]
+type = explod
+trigger1 = animelemtime(6) >= 0 && time%20 = 0
+anim = 1206
+id = 1206
+pos = 20,0
+postype = P1
+sprpriority = 3
+facing = -1
+ownpal = 1
+removetime = -2
+ignorehitpause = 1
+scale = .8,.8
+
+
+[State 0, Red PalFX]
+type = PalFX
+trigger1 = numexplod(200505)
+time = 1
+add = 240,50,0
+mul = 250,224,120
+sinadd = 110,55,85,10
+invertall = 0
+color = 0
+
+
+[State 0, Add Time Til Fire]
+type = Null
+trigger1 = 1 || var(14) := var(14)+1 
+ignorehitpause = 1
+
+
+
+
+[State 0, EnvShake]
+type = EnvShake
+trigger1 = animelemtime(7) >= 0 && time%5 = 0
+time = 15
+freq = 120
+ampl = 3+(0.01*time)
+
+[State 0, Fire]
+type = ChangeState
+triggerall = time >= 2
+trigger1 = var(14) >= var(15)
+value = stateno+5
+ctrl = 0
+
+
+
+
+;LVL 1 P2 Start
+[Statedef 200600]
+type = A
+physics = N
+movetype = H
+ctrl = 0
+velset = 0,0
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+
+[State 0, ChangeAnim2]
+type = ChangeAnim2
+trigger1 = 1
+value = 15999

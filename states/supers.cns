@@ -1108,7 +1108,7 @@ attr = S, HT
 damage = 0,0
 animtype = Hard
 hitflag = M
-pausetime = 8,8
+pausetime = 12,12
 guard.pausetime = 0,0
 guard.dist = 0
 priority = 1,Miss
@@ -1276,9 +1276,9 @@ persistent = 0
 [State 0, Set Finisher Level]
 type = Null
 trigger1 = floor(var(40)/(var(41)/3)) = 0 ;LVL 0
-trigger1 = 1 || var(14) := 200000
+trigger1 = 1 || var(14) := 200500;200000
 trigger2 =  floor(var(40)/(var(41)/3)) = 1 ;LVL 1
-trigger2 = 1 || var(14) := 200000
+trigger2 = 1 || var(14) := 200500
 trigger3 =  floor(var(40)/(var(41)/3)) = 2 ;LVL 2
 trigger3 = 1 || var(14) := 200000
 trigger4 =  floor(var(40)/(var(41)/3)) = 3 ;LVL 3

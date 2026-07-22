@@ -137,7 +137,7 @@ ignorehitpause = 1
 type = Null
 triggerall = (var(2)&1024) != 0 ;Init Finisher Bit On
 trigger1 = stateno != [2030,2031] || movetype = H
-trigger1 = 1 || var(2) := var(2) - (var(2)&512)
+trigger1 = 1 || var(2) := var(2) - (var(2)&512) || var(2) := var(2) - (var(2)&1024)
 ignorehitpause = 1
 
 
@@ -335,6 +335,27 @@ trigger1 = stateno != 900
 trigger1 = stateno != 901
 id = 908
 
+
+
+;===============================================================================
+; ------- Emo Mode --------
+;===============================================================================
+
+
+[State 0, Emo Gauge]
+type = Helper
+triggerall = !Numhelper(27500)
+trigger1 = (var(2)&512) != 0 ;Emo ON
+trigger1 = roundstate = 2
+name = "Resilliance Gauge"
+stateno = 27500
+ID = 27500
+supermovetime = -1
+pausemovetime = -1
+ignorehitpause = 1
+postype = P1
+ownpal = 1
+pos = 0,0
 
 
 ;=============================================

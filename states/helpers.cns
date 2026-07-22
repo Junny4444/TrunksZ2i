@@ -461,20 +461,193 @@ ignorehitpause = 1
 type=destroyself
 trigger1= !animtime
 
-;----------------------------------------------------
-; This is an EX as long as I LIIIIIIVVVVVE
-[Statedef 1606]
-type    = S
-movetype= I
+;RESILLIANCE GAUGE HELPER
+[Statedef 27500]
 physics = N
-anim = 1606
-sprpriority = 1
-velset = 0,0
+velset = 0, 0
+sprpriority = 7
+anim = 15999
 
-[State 0, DestroySelf]
+
+
+[State 0, init]
+type = null
+trigger1 = 1 || var(0) := root,id
+trigger1 = 1 || var(2) := cond(teamside = 1,2+(root,var(45)),   279 - (root,var(45))) ;Emo Bar X Pos
+trigger1 = 1 || var(3) := 235-(root,var(46)) ;Emo Bar Y Pos
+trigger1 = 1 || var(4) := cond(teamside = 1, 20+(root,var(45)),  297 -(root,var(45))) ;Level Icon X Pos
+trigger1 = 1 || var(5) := 230-(root,var(46)) ;Level Icon Y Pos
+trigger1 = 1 || var(6) := cond(teamside = 1,40+(root,var(45)),  275 - (root,var(45))) ;Sword X Pos
+trigger1 = 1 || var(7) := 223-(root,var(46)) ;Sword Y Pos
+;We need to keep track of what each individual level threshold is, which is root,fvar(12)/3. 
+trigger1 = 1 || fvar(0) := floor(root,var(41)/3)
+trigger1 = 1 || var(19) := root, ID
+persistent = 0
+ignorehitpause = 1
+
+[State 0, Track Bar Fill]
+type = Null
+trigger1 = root,var(40) < root,var(41)
+trigger1 = 1 || fvar(1) := ((root,var(40)%(floor(fvar(0)))))/fvar(0)
+trigger2 = root,var(40) >= root,var(41)
+trigger2 = 1 || fvar(1) := 1
+ignorehitpause = 1
+
+
+
+
+[State 0, Remove LVL Loop]
+type = RemoveExplod
+trigger1 = var(57) != floor(root,var(40)/(root,var(41)/3))
+id = 2780
+ignorehitpause = 1
+
+
+[State 0, Remove LVL Loop 2]
+type = RemoveExplod
+trigger1 = var(57) != floor(root,var(40)/(root,var(41)/3))
+trigger1 = 1 || var(57) := floor(root,var(40)/(root,var(41)/3)) ;Add To Emo Level
+id = 27500
+ignorehitpause = 1
+
+
+
+[State reset hide conditions]
+type = varset
+trigger1 = var(59)
+var(59) = 0
+
+[State hide conditions]
+type = varset
+trigger1 = playeridexist(var(19))
+trigger1 = playerid(var(19)),numexplod(991901)
+trigger2 = cond(numenemy,enemynear,numexplod(991901),0)
+trigger3 = gamevar(hidebars)
+var(59) = 1
+
+; Sword
+[State -2, Explod]
+type = Explod
+triggerall = !var(59)
+trigger1 = !NumExplod(27500)
+trigger1 = var(57) = floor(root,var(40)/(root,var(41)/3))
+anim = 27500+var(57)
+pos = var(6),var(7)
+postype = left
+removetime = -1
+facing = cond(teamside = 1,1,-1)
+scale = 1,1
+sprpriority = 4
+id = 27500
+bindtime = -1
+ontop = 1
+ownpal = 0
+facing = -1
+ignorehitpause = 1
+pausemovetime = 999999
+supermovetime = 999999
+
+[State LVL]
+type = explod
+triggerall = var(57) = floor(root,var(40)/(root,var(41)/3))
+triggerall = !var(59) ;Hide conditions are not true
+trigger1 = !numexplod(2780)
+id = 2780
+anim = 2780+var(57)
+pos = var(4),var(5)
+postype = left
+removetime = -1
+scale = 1,1
+sprpriority = 4
+bindtime = -1
+ontop = 1
+facing = 1
+ownpal = 1
+ignorehitpause = 1
+pausemovetime = 999999
+supermovetime = 999999
+
+
+; Emo Bar Filler
+[State -2, Explod]
+type = Explod
+triggerall = !var(59)
+trigger1 = !NumExplod(27515) 
+anim = 27515
+pos = var(2),var(3)
+postype = left
+removetime = -1
+scale = 1,1
+sprpriority = 4
+id = 27515
+bindtime = -1
+ontop = 1
+ownpal = 0
+facing = -1
+ignorehitpause = 1
+pausemovetime = 999999
+supermovetime = 999999
+
+
+[State 0, Modify Emo Bar Filler]
+type = ModifyExplod
+trigger1 = numexplod(27515)
+ID = 27515
+scale = -fvar(1),1
+ignorehitpause = 1
+
+
+[State BAR]
+type = explod
+triggerall = !var(59) ;Hide conditions are not true
+trigger1 = !numexplod(27510)
+id = 27510
+anim = 27510
+pos = var(2),var(3)
+postype = left
+removetime = -1
+scale = 1,1
+sprpriority = 4
+bindtime = -1
+ontop = 1
+facing = 1
+ownpal = 1
+ignorehitpause = 1
+pausemovetime = 999999
+supermovetime = 999999
+
+
+
+[State 0, Remove Bar]
+type = RemoveExplod
+trigger1 = root,cond((var(2)&512) = 0,1,0)
+trigger2 = var(59) ;Hide Conditions On
+id = 27510
+[State 0, Remove Bar Filler]
+type = RemoveExplod
+trigger1 = root,cond((var(2)&512) = 0,1,0)
+trigger2 = var(59) ;Hide Conditions On
+id = 27515
+[State 0, Remove Sword]
+type = RemoveExplod
+trigger1 = root,cond((var(2)&512) = 0,1,0)
+trigger2 = var(59) ;Hide Conditions On
+id = 27500
+[State 0, Remove LVL]
+type = RemoveExplod
+trigger1 = root,cond((var(2)&512) = 0,1,0)
+trigger2 = var(59) ;Hide Conditions On
+id = 2780
+ignorehitpause = 1
+
+
+
+[State 0, Leave]
 type = DestroySelf
-trigger1 = root, MoveType != A
-trigger2 = root, StateNo = 1038
+trigger1 = root,cond((var(2)&512) = 0,1,0) && !numexplod(27510)
+ignorehitpause = 1
+
+
 
 ;===================================================
 ;DASH COLLISION NOTIFICATION

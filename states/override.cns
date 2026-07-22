@@ -8,9 +8,9 @@ sprpriority = 0
 
 [State 0, 1]
 type = ChangeAnim
-trigger1 = Anim != 0 && anim != 5
+trigger1 = Anim != cond((var(2)&512) = 0,0,2) && anim != 5
 trigger2 = Anim = 5 && AnimTime = 0 ;Turn anim over
-value = 0
+value = cond((var(2)&512) = 0,0,2)
 
 [State 0, 2]
 type = posset

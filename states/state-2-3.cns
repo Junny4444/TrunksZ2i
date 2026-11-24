@@ -302,6 +302,12 @@ trigger1 = 1 || var(2) := var(2) - (var(2)&128) ;j.236K EX Followup
 ignorehitpause = 1
 
 
+
+[State 0, Reset Stance Special Cancel Limit]
+type = Null
+triggerall = movetype != A 
+trigger1 = 1 || var(2) := var(2) - (var(2)&2048)
+
 [State 0, Reset Sword Already Out Bit]
 type = Null
 triggerall = movetype = I

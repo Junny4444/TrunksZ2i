@@ -1276,7 +1276,7 @@ persistent = 0
 [State 0, Set Finisher Level]
 type = Null
 trigger1 = floor(var(40)/(var(41)/3)) = 0 ;LVL 0
-trigger1 = 1 || var(14) := 200500;200000
+trigger1 = 1 || var(14) := 200000
 trigger2 =  floor(var(40)/(var(41)/3)) = 1 ;LVL 1
 trigger2 = 1 || var(14) := 200500
 trigger3 =  floor(var(40)/(var(41)/3)) = 2 ;LVL 2

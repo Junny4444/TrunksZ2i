@@ -680,6 +680,14 @@ getpower= ifelse(p2movetype=H,50,220), 35
 givepower = 35,35
 yaccel = 0.45
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+25,var(41))
+ignorehitpause = 1
+persistent = 0
+
 
 [State 0, Followup]
 type = ChangeState
@@ -820,6 +828,14 @@ value = stateno+5
 ctrl = 0
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+25,var(41))
+ignorehitpause = 1
+persistent = 0
+
 [State 0, ChangeAnim]
 type = ChangeAnim
 trigger1 = anim = stateno && !animtime
@@ -940,6 +956,14 @@ value = stateno+5
 ctrl = 0
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+25,var(41))
+ignorehitpause = 1
+persistent = 0
+
 [State 0, ChangeAnim]
 type = ChangeAnim
 trigger1 = anim = stateno && !animtime
@@ -1059,6 +1083,15 @@ value = stateno+5
 ctrl = 0
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+25,var(41))
+ignorehitpause = 1
+persistent = 0
+
+
 [State 0, ChangeAnim]
 type = ChangeAnim
 trigger1 = anim = stateno && !animtime
@@ -1173,6 +1206,15 @@ air.animtype = back
 getpower= ifelse(p2movetype=H,50,220), 35
 givepower = 35,35
 yaccel = 0.45
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+25,var(41))
+ignorehitpause = 1
+persistent = 0
 
 
 [State 0, ChangeAnim]
@@ -1443,6 +1485,14 @@ value = cond(anim = 1005,1000000,anim + 5)
 
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 && anim = 1000015
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+65,var(41))
+ignorehitpause = 1
+persistent = 0
+
 [State 0, Sword Put Away]
 type = PlaySnd
 trigger1 = anim = 1000020 && animelem = 3
@@ -1603,6 +1653,16 @@ bindtime = 1
 removetime = -2
 ignorehitpause = 1
 
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+75,var(41))
+ignorehitpause = 1
+persistent = 0
+
 [State 0, ChangeState]
 type = ChangeState
 trigger1 = !animtime
@@ -1755,6 +1815,15 @@ persistent = 0
 bindtime = 1
 removetime = -2
 ignorehitpause = 1
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+65,var(41))
+ignorehitpause = 1
+persistent = 0
 
 
 [State 0, ChangeState]
@@ -1938,6 +2007,14 @@ ID = stateno
 ignorehitpause = 1
 persistent = 0
 
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+40,var(41))
+ignorehitpause = 1
+persistent = 0
 
 
 [State 0, Safety]
@@ -2176,6 +2253,15 @@ trigger2 = anim = stateno+5
 x = cond(vel x > 0, vel x -.3,0)
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+35,var(41))
+ignorehitpause = 1
+persistent = 0
+
+
 [State 0, PlayerPush]
 type = PlayerPush
 triggerall = numtarget(stateno)
@@ -2387,6 +2473,15 @@ ID = stateno
 type = VelSet
 trigger1 = anim = prevstateno+5 
 x = cond(vel x < 0, vel x + .9,0)
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+35,var(41))
+ignorehitpause = 1
+persistent = 0
 
 
 
@@ -3089,6 +3184,16 @@ persistent = 0
 ignorehitpause = 1
 
 
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+35,var(41))
+ignorehitpause = 1
+persistent = 0
+
+
+
 
 [State 0, TargetBind]
 type = TargetBind
@@ -3267,6 +3372,15 @@ getpower= ifelse(p2movetype=H,50,220), 35
 givepower = 35,35
 yaccel = 0.45
 
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit = 1 
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+30,var(41))
+ignorehitpause = 1
+persistent = 0
 
 
 [State 0, Blast FX]

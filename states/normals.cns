@@ -390,6 +390,17 @@ velset = 0,0
 ctrl = 0
 anim = 221
 
+
+
+
+[State 0, Check For Emo Cancel]
+type = Null
+triggerall = (var(2)&2048) = 0
+trigger1 = prevstateno >= 1000
+trigger1 = 1 || var(2) := var(2) + 2048
+ignorehitpause = 1
+persistent = 0
+
 [State 110, removebuffers]
 type = removeexplod
 triggerall = numexplod(90000200)
@@ -524,6 +535,15 @@ yaccel = 0.45
 type = Null
 trigger1 = animelem = 3
 trigger1 = 1 || var(2) := (var(2)|64)
+persistent = 0
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+40,var(41))
+ignorehitpause = 1
 persistent = 0
 
 
@@ -2103,6 +2123,15 @@ trigger1 = MoveHit = 1
 trigger1 = P2StateType = A
 var(1) = 2
 
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = movehit
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+40,var(41))
+ignorehitpause = 1
+persistent = 0
+
 [State 0, AttackDist]
 type = AttackDist
 trigger1 = AnimElemTime(6)>=0
@@ -2880,6 +2909,14 @@ trigger2 = animelem = 10
 ampl = 3
 freq = 40
 time = 8
+
+
+[State 0, Add To Emo Bar]
+type = Null
+trigger1 = (var(2)&512) != 0 ;Emo On
+trigger1 = animelem = 2 || animelem = 10
+trigger1 = 1 || var(40) := cond(var(40) < var(41),var(40)+20,var(41))
+ignorehitpause = 1
 
 
 [State 0, TargetLifeAdd]

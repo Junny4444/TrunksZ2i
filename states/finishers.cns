@@ -471,7 +471,7 @@ persistent = 0
 
 [State 0, FX 1]
 type = Explod
-trigger1 = animelemno(0) = 7
+trigger1 = animelemno(0) = 8
 trigger1 = !Numexplod(200505)
 anim = 200505
 ID = 200505
@@ -485,7 +485,7 @@ sprpriority = -1
 
 [State 0, FX 2]
 type = Explod
-trigger1 = animelemno(0) = 7
+trigger1 = animelemno(0) = 8
 trigger1 = !Numexplod(200510)
 anim = 200510
 ID = 200510
@@ -514,7 +514,7 @@ scale = fvar(2),fvar(2)
 
 [state 0, Smoke FX]
 type = explod
-trigger1 = animelemtime(6) >= 0 && time%20 = 0
+trigger1 = animelemtime(7) >= 0 && time%20 = 0
 anim = 1206
 id = 1206
 pos = -10,0
@@ -528,7 +528,7 @@ scale = .8,.8
 
 [state 0, Smoke FX]
 type = explod
-trigger1 = animelemtime(6) >= 0 && time%20 = 0
+trigger1 = animelemtime(7) >= 0 && time%20 = 0
 anim = 1206
 id = 1206
 pos = 20,0
@@ -562,7 +562,7 @@ ignorehitpause = 1
 
 [State 0, EnvShake]
 type = EnvShake
-trigger1 = animelemtime(7) >= 0 && time%5 = 0
+trigger1 = animelemtime(8) >= 0 && time%5 = 0
 time = 15
 freq = 120
 ampl = 3+(0.01*time)
@@ -573,6 +573,138 @@ triggerall = time >= 2
 trigger1 = var(14) >= var(15)
 value = stateno+5
 ctrl = 0
+
+
+
+
+;Another End LVL 1 Fire
+[Statedef 200505]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+velset = 0,0
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NOBG
+flag2 = NOFG
+flag3 = NoBarDisplay
+ignorehitpause = 1
+
+
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+value = 0
+movecamera = 0,0
+
+[State 0, Red PalFX]
+type = PalFX
+trigger1 = numexplod(200505)
+time = 1
+add = 240,50,0
+mul = 250,224,120
+sinadd = 110,55,85,10
+invertall = 0
+color = 0
+
+
+[State 0, Flash]
+type = EnvColor
+trigger1 = 1
+value = 255,255,255
+time = 4
+persistent = 0
+
+
+
+[State 0, EnvShake]
+type = EnvShake
+trigger1 = time%5 = 0
+time = 15
+freq = 120
+ampl = 3+(0.01*time)
+
+[state 0, Fire FX]
+type = explod
+trigger1 = !Numexplod(stateno+10)
+anim = stateno+10
+id = stateno+10
+pos = 10,0
+postype = P1
+sprpriority = -1
+facing = 1
+ownpal = 1
+removetime = -1
+ignorehitpause = 1
+scale = 1,1
+
+
+[State 0, Velset]
+type = Velset
+trigger1 = 1
+y = 6
+persistent = 0
+
+
+[State 0, Momentum]
+type = VelSet
+trigger1 = 1
+y = cond(vel y > 0,vel y -.3,0)
+
+
+
+[State 0, Continue]
+type = ChangeState
+trigger1 = time >= 40
+value = stateno+5
+ctrl = 0
+
+
+
+
+;Another End LVL 1 P2 Shot
+[Statedef 200510]
+type = S
+physics = N
+movetype = A
+ctrl = 0
+velset = 0,0
+anim = 15999
+
+
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = NOBG
+flag2 = NOFG
+flag3 = NoBarDisplay
+ignorehitpause = 1
+
+
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+value = 0
+movecamera = 0,0
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = 1
+id = -1
+persistent = 0
+
+
+[State 0, Show P2]
+type = TargetState
+trigger1 = numtarget
+value = stateno+100
+ID = -1
+persistent = 0
 
 
 
@@ -613,3 +745,51 @@ value = 0
 type = ChangeAnim2
 trigger1 = 1
 value = 15999
+
+
+;LVL 1 P2 Show
+[Statedef 200610]
+type = A
+physics = N
+movetype = H
+ctrl = 0
+anim = cond(selfanimexist(5061),5061,5030)
+velset = 0,-12
+
+[State 0, ScreenBound]
+type = ScreenBound
+trigger1 = 1 
+value = 0
+movecamera = 0,0
+ignorehitpause = 1
+
+
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = 1
+x = 4
+y = floor(pos y -screenpos y + (gameheight/2) + 245)
+persistent = 0
+
+
+[State 0, VelAdd]
+type = VelAdd
+trigger1 = 1
+y = .25
+
+
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+
